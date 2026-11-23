@@ -68,4 +68,23 @@ table 50101 "Bicycle"
             Clustered = true;
         }
     }
+
+    var
+        BicycleIsOnRentalErr: Label 'The bicycle %1 cannot be deleted because it is currently on rental %2 with status %3.', Comment = '%1 = Bicycle No., %2 = Rental No., %3 = Rental Status';
+
+    trigger OnDelete()
+    var
+        RentalHeader: Record "Rental Header";
+        RentalLine: Record "Rental Line";
+    begin
+        RentalLine.SetRange("Bicycle No.", "No.");
+
+        if RentalLine.FindSet() then
+            repeat
+                if RentalHeader.Get(RentalLine."Rental No.") then
+                    if RentalHeader.Status in [RentalHeader.Status::Open, RentalHeader.Status::Active] then
+                        Error(BicycleIsOnRentalErr, "No.", RentalHeader."No.", RentalHeader.Status);
+
+            until RentalLine.Next() = 0
+    end;
 }

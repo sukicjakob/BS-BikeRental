@@ -31,24 +31,8 @@ table 50102 "Rental Header"
             TableRelation = Customer."No.";
 
             trigger OnValidate()
-            var
-                CustomerRecord: Record Customer;
-                RentalHeaderRecord: Record "Rental Header";
-                ActiveRentalCount: Integer;
             begin
-                if "Customer No." = '' then
-                    exit;
-
-                if not CustomerRecord.Get("Customer No.") then
-                    Error(CustomerNotFoundErr, "Customer No.");
-
-                RentalHeaderRecord.SetRange("Customer No.", "Customer No.");
-                RentalHeaderRecord.SetRange("Status", "Rental Status"::Active);
-
-                ActiveRentalCount := RentalHeaderRecord.Count();
-
-                if ActiveRentalCount >= CustomerRecord."Max Active Rentals" then
-                    Error(MaxActiveRentalsErr, "Customer No.", CustomerRecord."Max Active Rentals");
+                CheckActiveRentalLimit();
             end;
         }
 
@@ -167,5 +151,26 @@ table 50102 "Rental Header"
             "No." := NoSeries.GetNextNo("No. Series");
             exit(true);
         end;
+    end;
+
+    procedure CheckActiveRentalLimit()
+    var
+        CustomerRecord: Record Customer;
+        RentalHeaderRecord: Record "Rental Header";
+        ActiveRentalCount: Integer;
+    begin
+        if "Customer No." = '' then
+            exit;
+
+        if not CustomerRecord.Get("Customer No.") then
+            Error(CustomerNotFoundErr, "Customer No.");
+
+        RentalHeaderRecord.SetRange("Customer No.", "Customer No.");
+        RentalHeaderRecord.SetRange("Status", "Rental Status"::Active);
+
+        ActiveRentalCount := RentalHeaderRecord.Count();
+
+        if ActiveRentalCount >= CustomerRecord."Max Active Rentals" then
+            Error(MaxActiveRentalsErr, "Customer No.", CustomerRecord."Max Active Rentals");
     end;
 }

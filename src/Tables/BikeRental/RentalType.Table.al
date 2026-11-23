@@ -62,6 +62,16 @@ table 50100 "Rental Type"
         }
     }
 
+    trigger OnDelete()
+    var
+        Bicycle: Record Bicycle;
+    begin
+        Bicycle.SetRange("Rental Type Code", Code);
+        if Bicycle.FindFirst() then
+            Error(RentalTypeDeleteNotAllowedErr, Code, Bicycle."No.");
+    end;
+
     var
         DepositAmountErr: Label 'Deposit Amount must be greater than 0 when a deposit is required.';
+        RentalTypeDeleteNotAllowedErr: Label 'Rental type %1 cannot be deleted because it is currently used by bicycle %2.', Comment = '%1 = Rental Type Code, %2 = Bicycle No.';
 }

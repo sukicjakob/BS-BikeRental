@@ -8,6 +8,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Bicycle - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1836365229 - NamedType 3274164975" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The bicycle %1 cannot be deleted because it is currently on rental %2 with status %3.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Bicycle No., %2 = Rental No., %3 = Rental Status</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bicycle - NamedType BicycleIsOnRentalErr</note>
+        </trans-unit>
         <trans-unit id="Table 1836365229 - Field 1454633904 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Current Location</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -343,10 +348,25 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Rental Setup - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 602728561 - Field 2128035651 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the item used on sales orders for rental types that don't have their own rental item.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Rental Setup - Field Default Rental Item No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 602728561 - Field 2128035651 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Default Rental Item No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Rental Setup - Field Default Rental Item No. - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 602728561 - Field 1663593181 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Primary Key</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Rental Setup - Field Primary Key - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 602728561 - Field 2345110128 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number series used for rentals.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Rental Setup - Field Rental Nos. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Table 602728561 - Field 2345110128 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Rental Nos.</source>
@@ -362,6 +382,11 @@
           <source>Deposit Amount must be greater than 0 when a deposit is required.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Rental Type - NamedType DepositAmountErr</note>
+        </trans-unit>
+        <trans-unit id="Table 2572569964 - NamedType 4093920563" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rental type %1 cannot be deleted because it is currently used by bicycle %2.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Rental Type Code, %2 = Bicycle No.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Rental Type - NamedType RentalTypeDeleteNotAllowedErr</note>
         </trans-unit>
         <trans-unit id="Table 2572569964 - Field 3004954119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Code</source>
@@ -503,20 +528,10 @@
           <note from="Developer" annotates="general" priority="2">%1 = Rental No., %2 = Rental status</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Rental Management - NamedType CannotCancelErr</note>
         </trans-unit>
-        <trans-unit id="Codeunit 1666565541 - NamedType 99657326" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Customer %1 does not exist.</source>
-          <note from="Developer" annotates="general" priority="2">%1 = Customer No.</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Rental Management - NamedType CustomerNotFoundErr</note>
-        </trans-unit>
         <trans-unit id="Codeunit 1666565541 - NamedType 3482430056" size-unit="char" translate="yes" xml:space="preserve">
           <source>The daily rate for bicycle %1 must be greater than 0.</source>
           <note from="Developer" annotates="general" priority="2">%1 = Bicycle No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Rental Management - NamedType DailyRateZeroErr</note>
-        </trans-unit>
-        <trans-unit id="Codeunit 1666565541 - NamedType 1010995106" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Customer %1 has already reached the maximum number of active rentals (%2).</source>
-          <note from="Developer" annotates="general" priority="2">%1 = Customer No., %2 = Max Active Rentals</note>
-          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Rental Management - NamedType MaxActiveRentalsErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1666565541 - NamedType 2904506547" size-unit="char" translate="yes" xml:space="preserve">
           <source>Rental %1 has no rental lines.</source>
@@ -843,15 +858,15 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Rental Setup - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 602728561 - Control 1554554962 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Items</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Rental Setup - Control Items - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 602728561 - Control 1532816877 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Numbering</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Rental Setup - Control Numbering - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Page 602728561 - Control 2345110128 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the number series used for rentals.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Page Rental Setup - Control Rental Nos. - Property ToolTip</note>
         </trans-unit>
         <trans-unit id="Page 1936480280 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Rental Type Card</source>

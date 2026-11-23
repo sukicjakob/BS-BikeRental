@@ -20,7 +20,16 @@ page 50112 "Rental Setup"
                 field("Rental Nos."; Rec."Rental Nos.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the number series used for rentals.';
+                }
+            }
+
+            group(Items)
+            {
+                Caption = 'Items';
+
+                field("Default Rental Item No."; Rec."Default Rental Item No.")
+                {
+                    ApplicationArea = All;
                 }
             }
         }
