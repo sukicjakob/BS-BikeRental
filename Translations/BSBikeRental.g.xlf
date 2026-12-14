@@ -53,6 +53,181 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Bicycle - Field Status - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 747683689 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bike Service Header</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - NamedType 529654145" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bicycle %1 is retired and cannot be serviced.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Bicycle No.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - NamedType BicycleRetiredErr</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - NamedType 915971221" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mechanic %1 is currently blocked and cannot be selected.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Mechanic No.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - NamedType MechanicBlockedErr</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - NamedType 3071013376" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bicycle %1 already has an unfinished service order %2.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Bicycle No., %2 = Service Order No.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - NamedType OpenServiceExistsErr</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - NamedType 4001772607" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Service order %1 is already completed and cannot be changed.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Service Order No.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - NamedType ServiceCompletedErr</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - NamedType 2524730528" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Service order %1 cannot be deleted because its status is %2. Only open service orders can be deleted.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Service Order No., %2 = Status</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - NamedType ServiceDeleteNotAllowedErr</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 4093066647 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the description of the bicycle.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Bicycle Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 4093066647 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bicycle Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Bicycle Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 1119435584 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the bicycle that is being serviced.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Bicycle No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 1119435584 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Bicycle No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Bicycle No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 2714230452 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the date when the service was completed.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Completion Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 2714230452 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Completion Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Completion Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 4190130733 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the customer who will be charged for the service, for example for damage caused during a rental. Leave empty for internal service.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Customer No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 4190130733 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Customer No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Customer No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the description of the service.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 2999614507 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the estimated duration of the service in hours.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Estimated Hours - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 2999614507 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Estimated Hours</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Estimated Hours - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 3200578027 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the mechanic assigned to the service order.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Mechanic No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 3200578027 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Mechanic No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Mechanic No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 4200184881 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number of the service order.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 4200184881 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 1351594800 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. Series</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field No. Series - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 2632124822 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the date when the service order was created.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Order Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 2632124822 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Order Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Order Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 2414822351 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the reported problem or damage.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Problem Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 2414822351 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Problem Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Problem Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 1475490283 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the sales order created for this service.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Sales Order No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 1475490283 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Saler Order No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Sales Order No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 160243612 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the type of service.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Service Type Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 160243612 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Service Type Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Service Type Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 460889064 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the date when the service started.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Starting Date - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 460889064 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Starting Date</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Starting Date - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 513339096 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the status of the service order.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Status - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 747683689 - Field 513339096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Status</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Bike Service Header - Field Status - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4126724962 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Mechanic</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -372,6 +547,16 @@
           <source>Rental Nos.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Rental Setup - Field Rental Nos. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 602728561 - Field 746461419 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number series used for bike service orders.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Rental Setup - Field Service Nos. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 602728561 - Field 746461419 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Service Nos.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Rental Setup - Field Service Nos. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2572569964 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Rental Type</source>
@@ -918,35 +1103,20 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Query Rental Analysis - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Query 3040498134 - QueryColumn 1713827143 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Bicycle Description</source>
+        <trans-unit id="Query 3040498134 - QueryColumn 2796627822 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. of Rented Bikes</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Query Rental Analysis - QueryColumn BicycleDescription - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Query Rental Analysis - QueryColumn NoOfRentedBikes - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Query 3040498134 - QueryColumn 960067750 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Bicycle No.</source>
+        <trans-unit id="Query 3040498134 - QueryColumn 588318770 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Amount</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Query Rental Analysis - QueryColumn BicycleNo - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Query Rental Analysis - QueryColumn TotalAmount - Property Caption</note>
         </trans-unit>
-        <trans-unit id="Query 3040498134 - QueryColumn 501972646 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Line Amount</source>
+        <trans-unit id="Query 3040498134 - QueryColumn 3777706183 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Total Rental Days</source>
           <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Query Rental Analysis - QueryColumn LineAmount - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Query 3040498134 - QueryColumn 623073329 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Rental Days</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Query Rental Analysis - QueryColumn RentalDays - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Query 3040498134 - QueryColumn 683570739 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Rental No.</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Query Rental Analysis - QueryColumn RentalNo - Property Caption</note>
-        </trans-unit>
-        <trans-unit id="Query 3040498134 - QueryColumn 3086180096 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Rental Status</source>
-          <note from="Developer" annotates="general" priority="2"></note>
-          <note from="Xliff Generator" annotates="general" priority="3">Query Rental Analysis - QueryColumn RentalStatus - Property Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Query Rental Analysis - QueryColumn TotalRentalDays - Property Caption</note>
         </trans-unit>
         <trans-unit id="Query 3040498134 - QueryColumn 1881986821 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Customer Name</source>

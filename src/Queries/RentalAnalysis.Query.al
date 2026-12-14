@@ -1,19 +1,18 @@
-
-
 query 50100 "Rental Analysis"
 {
     Caption = 'Rental Analysis';
     QueryType = Normal;
+    UsageCategory = ReportsAndAnalysis;
+    OrderBy = descending(TotalAmount);
 
     elements
     {
-        dataitem(CustomerData; "Customer")
+        dataitem(CustomerData; Customer)
         {
             column(CustomerNo; "No.")
             {
                 Caption = 'Customer No.';
             }
-
             column(CustomerName; Name)
             {
                 Caption = 'Customer Name';
@@ -22,48 +21,28 @@ query 50100 "Rental Analysis"
             dataitem(RentalHeader; "Rental Header")
             {
                 DataItemLink = "Customer No." = CustomerData."No.";
-                DataItemTableFilter = Status = const(Active);
+                DataItemTableFilter = Status = filter(Active | Returned);
                 SqlJoinType = InnerJoin;
-
-                column(RentalNo; "No.")
-                {
-                    Caption = 'Rental No.';
-                }
-
-                column(RentalStatus; Status)
-                {
-                    Caption = 'Rental Status';
-                }
 
                 dataitem(RentalLine; "Rental Line")
                 {
                     DataItemLink = "Rental No." = RentalHeader."No.";
                     SqlJoinType = InnerJoin;
 
-                    column(RentalDays; "Rental Days")
+                    column(NoOfRentedBikes)
                     {
-                        Caption = 'Rental Days';
+                        Caption = 'No. of Rented Bikes';
+                        Method = Count;
                     }
-
-                    column(LineAmount; "Line Amount")
+                    column(TotalRentalDays; "Rental Days")
                     {
-                        Caption = 'Line Amount';
+                        Caption = 'Total Rental Days';
+                        Method = Sum;
                     }
-
-                    dataitem(BicycleData; Bicycle)
+                    column(TotalAmount; "Line Amount")
                     {
-                        DataItemLink = "No." = RentalLine."Bicycle No.";
-                        SqlJoinType = InnerJoin;
-
-                        column(BicycleNo; "No.")
-                        {
-                            Caption = 'Bicycle No.';
-                        }
-
-                        column(BicycleDescription; Description)
-                        {
-                            Caption = 'Bicycle Description';
-                        }
+                        Caption = 'Total Amount';
+                        Method = Sum;
                     }
                 }
             }

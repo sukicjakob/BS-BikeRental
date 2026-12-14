@@ -25,6 +25,13 @@ table 50105 "Rental Setup"
             ToolTip = 'Specifies the item used on sales orders for rental types that don''t have their own rental item.';
             TableRelation = Item."No." where(Type = filter(Service | "Non-Inventory"));
         }
+
+        field(4; "Service Nos."; Code[20])
+        {
+            Caption = 'Service Nos.';
+            ToolTip = 'Specifies the number series used for bike service orders.';
+            TableRelation = "No. Series";
+        }
     }
 
     keys
