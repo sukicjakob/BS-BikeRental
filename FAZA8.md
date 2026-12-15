@@ -30,4 +30,4 @@ Trenutno implementacijo bi lahko naredili bolj generično, npr. "Bicycle" bi lah
 Dodali bi lahko ključe za iskanje izposoj po kupcu in posameznem statusu ter pripravili različne poglede za izposoje glede na statuse (odprte, aktivne, zapadle in vrnjene). Omogočili bi dodatne filtre in uporabnikov zahtevali da jih vnesejo, namesto da so jim vedno privzeto prikazani vsi zapisi hkrati.
 
 ## Katere dodatne funkcionalnosti bi dodal?
-Dodal bi rezervacije koles, zgodovino servisov za posamezna kolesa, stranki bi lahko poslali obvestila za zamujene vrnitve  ter  ob tem prikazali dodatne stroške zaradi zamude. Lahko bi dodali tudi možnost, da se v primeru ugotovitve poškodb na kolesu te stranki dodatno zaračunajo. Na glavo izposoje bi shranil tudi številko ustvarjenega prodajnega računa in tako preprečil večkratno fakturiranje iste izposoje, kar je v trenutni implementaciji mogoče.
+Dodal bi rezervacije koles, zgodovino servisov za posamezna kolesa, stranki bi lahko poslali obvestila za zamujene vrnitve  ter  ob tem prikazali dodatne stroške zaradi zamude. Lahko bi dodali tudi možnost, da se v primeru ugotovitve poškodb na kolesu te stranki dodatno zaračunajo.

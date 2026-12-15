@@ -21,7 +21,7 @@ tableextension 50100 "Customer Rental Ext." extends Customer
         {
             Caption = 'Max Active Rentals';
             DataClassification = CustomerContent;
-            MinValue = 1;
+            MinValue = 0;
         }
     }
 }
