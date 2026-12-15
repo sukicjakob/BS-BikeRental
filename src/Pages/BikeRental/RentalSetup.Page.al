@@ -21,6 +21,11 @@ page 50112 "Rental Setup"
                 {
                     ApplicationArea = All;
                 }
+
+                field("Service Nos."; Rec."Service Nos.")
+                {
+                    ApplicationArea = All;
+                }
             }
 
             group(Items)

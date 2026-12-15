@@ -1,6 +1,6 @@
 
 
-pageextension 50100 "Customer Card Rental Ext." extends "Customer Card"
+pageextension 50145 "Customer Card Rental Ext." extends "Customer Card"
 {
     layout
     {
