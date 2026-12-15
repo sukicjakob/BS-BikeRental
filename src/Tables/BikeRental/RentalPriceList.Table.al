@@ -3,23 +3,28 @@ table 50104 "Rental Price List"
 {
     Caption = 'Rental Price List';
     DataClassification = CustomerContent;
+    LookupPageId = "Rental Price List";
+    DrillDownPageId = "Rental Price List";
 
     fields
     {
         field(1; "Code"; Code[20])
         {
             Caption = 'Code';
+            ToolTip = 'Specifies the code of the price list.';
             NotBlank = true;
         }
 
         field(2; "Description"; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the description of the price list, for example the season.';
         }
 
         field(3; "Rental Type Code"; Code[20])
         {
             Caption = 'Rental Type Code';
+            ToolTip = 'Specifies the rental type the price list applies to.';
             NotBlank = true;
             TableRelation = "Rental Type".Code;
         }
@@ -27,6 +32,7 @@ table 50104 "Rental Price List"
         field(4; "Starting Date"; Date)
         {
             Caption = 'Starting Date';
+            ToolTip = 'Specifies the first date the price list is valid.';
 
             trigger OnValidate()
             begin
@@ -39,6 +45,7 @@ table 50104 "Rental Price List"
         field(5; "Ending Date"; Date)
         {
             Caption = 'Ending Date';
+            ToolTip = 'Specifies the last date the price list is valid.';
 
             trigger OnValidate()
             begin
@@ -51,6 +58,7 @@ table 50104 "Rental Price List"
         field(6; "Daily Rate"; Decimal)
         {
             Caption = 'Daily Rate';
+            ToolTip = 'Specifies the daily rate in this period.';
             MinValue = 0;
         }
     }
@@ -61,6 +69,10 @@ table 50104 "Rental Price List"
         {
             Clustered = true;
         }
+
+        key(RentalTypeDate; "Rental Type Code", "Starting Date", "Ending Date")
+        {
+        }
     }
 
     var
@@ -70,11 +82,13 @@ table 50104 "Rental Price List"
 
     trigger OnInsert()
     begin
+        CheckMandatoryFields();
         CheckForOverlappingPeriod();
     end;
 
     trigger OnModify()
     begin
+        CheckMandatoryFields();
         CheckForOverlappingPeriod();
     end;
 
@@ -92,5 +106,12 @@ table 50104 "Rental Price List"
 
         if not ExistingPriceList.IsEmpty() then
             Error(OverlappingPeriodErr, "Rental Type Code");
+    end;
+
+    local procedure CheckMandatoryFields()
+    begin
+        TestField("Rental Type Code");
+        TestField("Starting Date");
+        TestField("Ending Date");
     end;
 }

@@ -3,7 +3,6 @@ table 50103 "Rental Line"
 {
     Caption = 'Rental Line';
     DataClassification = CustomerContent;
-
     fields
     {
         field(1; "Rental No."; Code[20])
@@ -21,6 +20,7 @@ table 50103 "Rental Line"
         field(3; "Bicycle No."; Code[20])
         {
             Caption = 'Bicycle No.';
+            ToolTip = 'Specifies the rented bicycle. Only available bicycles can be selected.';
             NotBlank = true;
             TableRelation = Bicycle."No." where(Status = const(Available));
 
@@ -54,11 +54,13 @@ table 50103 "Rental Line"
         field(4; "Description"; Text[100])
         {
             Caption = 'Description';
+            ToolTip = 'Specifies the description of the bicycle or the reason for the adjustment.';
         }
 
         field(5; "Daily Rate"; Decimal)
         {
             Caption = 'Daily Rate';
+            ToolTip = 'Specifies the daily rate from the price list, rental type or sales price list.';
             trigger OnValidate()
             begin
                 CalculateLineAmount();
@@ -68,6 +70,7 @@ table 50103 "Rental Line"
         field(6; "Rental Days"; Integer)
         {
             Caption = 'Rental Days';
+            ToolTip = 'Specifies the number of rental days. It is recalculated from the actual return date when the bicycles are returned.';
             MinValue = 1;
 
             trigger OnValidate()
@@ -80,12 +83,14 @@ table 50103 "Rental Line"
         field(7; "Line Amount"; Decimal)
         {
             Caption = 'Line Amount';
+            ToolTip = 'Specifies the line amount: Daily Rate × Rental Days, reduced by the line discount.';
             Editable = false;
         }
 
         field(8; "Line Type"; Enum "Rental Line Type")
         {
             Caption = 'Line Type';
+            ToolTip = 'Specifies whether the line is a rental or an adjustment.';
             InitValue = Rental;
             Editable = false;
         }
@@ -93,6 +98,7 @@ table 50103 "Rental Line"
         field(9; "Line Discount %"; Decimal)
         {
             Caption = 'Line Discount %';
+            ToolTip = 'Specifies the line discount percentage from the sales price list.';
             DecimalPlaces = 0 : 5;
             MinValue = 0;
             MaxValue = 100;
@@ -121,6 +127,7 @@ table 50103 "Rental Line"
         RentalTypeNotFoundErr: Label 'Rental type %1 does not exist.', Comment = '%1 = Rental Type Code';
         NoSalesPriceErr: Label 'No sales price was found for item %1 (rental type %2).', Comment = '%1 = Item No., %2 = Rental Type Code';
         RentalNotOpenErr: Label 'Rental lines cannot be changed because rental %1 has status %2.', Comment = '%1 = Rental No., %2 = Rental status';
+        NoDailyRateErr: Label 'No valid price list exists for rental type %1 on %2 and the rental type has no daily rate.', Comment = '%1 = Rental Type Code, %2 = Rental Date';
 
     trigger OnInsert()
     begin
@@ -149,11 +156,17 @@ table 50103 "Rental Line"
     local procedure SetDailyRate(BicycleRecord: Record Bicycle)
     var
         RentalHeaderRecord: Record "Rental Header";
-        RentalTypeRecord: Record "Rental Type";
     begin
         if not RentalHeaderRecord.Get("Rental No.") then
             Error(RentalHeaderNotFoundErr, "Rental No.");
 
+        SetDailyRate(BicycleRecord, RentalHeaderRecord);
+    end;
+
+    local procedure SetDailyRate(BicycleRecord: Record Bicycle; RentalHeaderRecord: Record "Rental Header")
+    var
+        RentalTypeRecord: Record "Rental Type";
+    begin
         if not RentalTypeRecord.Get(BicycleRecord."Rental Type Code") then
             Error(RentalTypeNotFoundErr, BicycleRecord."Rental Type Code");
 
@@ -163,6 +176,19 @@ table 50103 "Rental Line"
             Validate("Line Discount %", 0);
             Validate("Daily Rate", GetDailyRateFromRentalPriceList(RentalHeaderRecord, RentalTypeRecord));
         end;
+    end;
+
+    procedure RecalculateDailyRate(RentalHeaderRecord: Record "Rental Header")
+    var
+        BicycleRecord: Record Bicycle;
+    begin
+        if "Line Type" <> "Line Type"::Rental then
+            exit;
+
+        if not BicycleRecord.Get("Bicycle No.") then
+            exit;
+
+        SetDailyRate(BicycleRecord, RentalHeaderRecord);
     end;
 
     local procedure ApplySalesPrice(RentalHeaderRecord: Record "Rental Header"; RentalTypeRecord: Record "Rental Type")
@@ -199,6 +225,9 @@ table 50103 "Rental Line"
 
         if RentalPriceListRecord.FindFirst() then
             exit(RentalPriceListRecord."Daily Rate");
+
+        if RentalTypeRecord."Daily Rate" <= 0 then
+            Error(NoDailyRateErr, RentalTypeRecord.Code, RentalHeaderRecord."Rental Date");
 
         exit(RentalTypeRecord."Daily Rate");
     end;

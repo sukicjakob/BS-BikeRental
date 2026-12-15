@@ -39,6 +39,8 @@ report 50100 "Rental Report"
             dataitem(RentalHeader; "Rental Header")
             {
                 DataItemLink = "Customer No." = field("No.");
+                DataItemTableView = sorting("No.") where(Status = filter(Active | Returned));
+                RequestFilterFields = "No.", Status, "Rental Date";
                 PrintOnlyIfDetail = true;
 
                 column(RentalNo; "No.")
@@ -88,16 +90,21 @@ report 50100 "Rental Report"
                 }
             }
 
+            trigger OnPreDataItem()
+            begin
+                // Filtre z request page (zavihek Rental Header) prepišemo samo enkrat, preden se dodajo povezave
+                RentalHeaderForTotal.CopyFilters(RentalHeader);
+                RentalHeaderForTotal.SetFilter(Status, '<>%1', RentalHeaderForTotal.Status::Cancelled);
+                RentalHeaderForTotal.SetAutoCalcFields("Total Amount");
+            end;
+
             trigger OnAfterGetRecord()
             begin
                 Clear(CustomerTotal);
 
-                RentalHeaderForTotal.Reset();
                 RentalHeaderForTotal.SetRange("Customer No.", "No.");
-
                 if RentalHeaderForTotal.FindSet() then
                     repeat
-                        RentalHeaderForTotal.CalcFields("Total Amount");
                         CustomerTotal += RentalHeaderForTotal."Total Amount";
                     until RentalHeaderForTotal.Next() = 0;
             end;

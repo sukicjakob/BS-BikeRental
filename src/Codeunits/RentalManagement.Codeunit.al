@@ -4,10 +4,16 @@ codeunit 50100 "Rental Management"
     var
         RentalLine: Record "Rental Line";
         BicycleRecord: Record "Bicycle";
+        RentalTypeRecord: Record "Rental Type";
 
     begin
+        RentalHeader.LockTable();
+        RentalHeader.Get(RentalHeader."No.");
+
         if RentalHeader.Status <> RentalHeader.Status::Open then
             Error(RentalNotOpenErr, RentalHeader."No.", RentalHeader.Status);
+
+        BicycleRecord.LockTable();
 
         RentalHeader.TestField("Customer No.");
         RentalHeader.TestField("Rental Date");
@@ -20,11 +26,19 @@ codeunit 50100 "Rental Management"
 
         RentalLine.FindSet();
         repeat
+            RentalLine.TestField("Bicycle No.");
+            RentalLine.TestField("Rental Days");
+
             if not BicycleRecord.Get(RentalLine."Bicycle No.") then
                 Error(BicycleNotFoundErr, RentalLine."Bicycle No.");
 
             if BicycleRecord.Status <> BicycleRecord.Status::Available then
                 Error(BicycleNotAvailableErr, RentalLine."Bicycle No.", BicycleRecord.Status);
+
+            RentalTypeRecord.Get(BicycleRecord."Rental Type Code");
+
+            if (RentalTypeRecord."Max Rental Days" > 0) and (RentalLine."Rental Days" > RentalTypeRecord."Max Rental Days") then
+                Error(MaxRentalDaysExceededErr, RentalLine."Bicycle No.", RentalTypeRecord."Max Rental Days");
 
         until RentalLine.Next() = 0;
 
@@ -86,8 +100,13 @@ codeunit 50100 "Rental Management"
         ActualRentalDays: Integer;
 
     begin
+        RentalHeader.LockTable();
+        RentalHeader.Get(RentalHeader."No.");
+
         if RentalHeader.Status <> RentalHeader.Status::Active then
             Error(RentalNotActiveErr, RentalHeader."No.", RentalHeader.Status);
+
+        BicycleRecord.LockTable();
 
         RentalHeader.TestField("Rental Date");
         RentalHeader."Actual Return Date" := WorkDate();
@@ -134,6 +153,9 @@ codeunit 50100 "Rental Management"
         SalesLine: Record "Sales Line";
         LineNo: Integer;
     begin
+        RentalHeader.LockTable();
+        RentalHeader.Get(RentalHeader."No.");
+
         if RentalHeader.Status <> RentalHeader.Status::Returned then
             Error(RentalNotReturnedErr, RentalHeader."No.");
 
@@ -151,6 +173,7 @@ codeunit 50100 "Rental Management"
         SalesHeader.Validate("Sell-to Customer No.", RentalHeader."Customer No.");
         SalesHeader.Validate("Document Date", WorkDate());
         SalesHeader.Validate("Posting Date", WorkDate());
+        SalesHeader.Validate("Your Reference", RentalHeader."No.");
         SalesHeader.Modify(true);
 
         LineNo := 0;
@@ -312,4 +335,5 @@ codeunit 50100 "Rental Management"
         SalesOrderNotFoundErr: Label 'Sales order %1 no longer exists. It may have been fully posted or deleted. No adjustment was added.', Comment = '%1 = Sales Order No.';
         DailyRateZeroErr: Label 'The daily rate for bicycle %1 must be greater than 0.', Comment = '%1 = Bicycle No.';
         TooManyAdjustmentDaysErr: Label 'Only %1 additional days can be deducted for bicycle %2.', Comment = '%1 = Number of days, %2 = Bicycle No.';
+        MaxRentalDaysExceededErr: Label 'Bicycle %1 cannot be rented for more than %2 days.', Comment = '%1 = Bicycle No., %2 = Max Rental Days';
 }

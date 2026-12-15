@@ -51,14 +51,25 @@ page 50102 "Bicycle List"
                 Caption = 'Import Bicycles';
                 ApplicationArea = All;
                 Image = Import;
-                Promoted = true;
-                PromotedCategory = Process;
+                ToolTip = 'Imports bicycles from an XML file. Existing and invalid records are skipped.';
 
                 trigger OnAction()
                 begin
                     Xmlport.Run(Xmlport::"Bicycle Import", true, true);
                     CurrPage.Update(false);
                 end;
+            }
+        }
+
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(ImportBicycles_Promoted; ImportBicycles)
+                {
+                }
             }
         }
     }

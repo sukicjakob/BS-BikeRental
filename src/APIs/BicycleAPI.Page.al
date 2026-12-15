@@ -13,8 +13,13 @@ page 50109 "Bicycle API"
     SourceTable = Bicycle;
     EntityName = 'bicycle';
     EntitySetName = 'bicycles';
+    EntityCaption = 'Bicycle';
+    EntitySetCaption = 'Bicycles';
 
     ODataKeyFields = SystemId;
+
+    DataAccessIntent = ReadOnly;
+    Editable = false;
 
     layout
     {

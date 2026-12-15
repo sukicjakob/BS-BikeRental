@@ -15,6 +15,7 @@ xmlport 50100 "Bicycle Import"
 
                 fieldelement(No; BicycleRecord."No.")
                 {
+                    FieldValidate = No;
                 }
 
                 fieldelement(RentalType; BicycleRecord."Rental Type Code")
@@ -24,6 +25,7 @@ xmlport 50100 "Bicycle Import"
 
                 fieldelement(Description; BicycleRecord.Description)
                 {
+                    MinOccurs = Zero;
                 }
 
                 trigger OnBeforeInsertRecord()
@@ -32,23 +34,41 @@ xmlport 50100 "Bicycle Import"
                     ExistingBicycle: Record "Bicycle";
                 begin
                     if BicycleRecord."No." = '' then begin
-                        CurrXMLport.Skip();
+                        SkippedCount += 1;
+                        currXMLport.Skip();
                         exit;
                     end;
 
                     if ExistingBicycle.Get(BicycleRecord."No.") then begin
-                        CurrXMLport.Skip();
+                        SkippedCount += 1;
+                        currXMLport.Skip();
                         exit;
                     end;
 
                     if not RentalTypeRecord.Get(BicycleRecord."Rental Type Code") then begin
-                        CurrXmlport.Skip();
+                        SkippedCount += 1;
+                        currXMLport.Skip();
                         exit;
                     end;
 
+                    if BicycleRecord.Description = '' then
+                        BicycleRecord.Description := RentalTypeRecord.Description;
+
                     BicycleRecord.Status := BicycleRecord.Status::Available;
+                    ImportedCount += 1;
                 end;
             }
         }
     }
+
+    trigger OnPostXmlPort()
+    begin
+        if GuiAllowed() then
+            Message(ImportSummaryMsg, ImportedCount, SkippedCount);
+    end;
+
+    var
+        ImportedCount: Integer;
+        SkippedCount: Integer;
+        ImportSummaryMsg: Label 'Import completed. Imported bicycles: %1. Skipped records: %2.', Comment = '%1 = Number of imported bicycles, %2 = Number of skipped records';
 }

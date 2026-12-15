@@ -17,7 +17,6 @@ page 50106 "Rental Line Subpage"
                 field("Line Type"; Rec."Line Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies whether the line is a rental or an adjustment.';
                 }
 
                 field("Bicycle No."; Rec."Bicycle No.")
@@ -55,7 +54,6 @@ page 50106 "Rental Line Subpage"
                 field("Line Discount %"; Rec."Line Discount %")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the line discount percentage from the sales price list.';
 
                     trigger OnValidate()
                     begin

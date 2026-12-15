@@ -33,8 +33,6 @@ page 50110 "Rental Adjustment Dialog"
                             RentalBicycleLookup.GetRecord(RentalLine);
                             BicycleNo := RentalLine."Bicycle No.";
                         end;
-
-                        // exit(true);
                     end;
 
                     trigger OnValidate()

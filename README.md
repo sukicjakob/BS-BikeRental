@@ -1,6 +1,6 @@
 # BSBikeRental
 
-AL razširitev za Microsoft Dynamics 365 Business Central, ki podpira proces izposoje koles. V rešitvi je implementiranih vseh 8 faz opisanih v [AL_PROGRAMIRANJE_NALOGA.pdf](AL_PROGRAMIRANJE_NALOGA.pdf).
+AL razširitev za Microsoft Dynamics 365 Business Central, ki podpira proces izposoje koles. V rešitvi je implementiranih vseh 8 faz opisanih v [AL_PROGRAMIRANJE_NALOGA_dopolnjena.pdf](AL_PROGRAMIRANJE_NALOGA_dopolnjena.pdf).
 
 ## Okolje
 
@@ -10,16 +10,22 @@ Podatki, ki sem jih vnesel v Business Central niso del repozitorija. Za izdelavo
 
 ## Implementacija
 
-- evidenca tipov izposoje in koles,
-- ceniki z obdobji veljavnosti,
-- izposoje z vrsticami, izračunom zneskov in omejitvijo aktivnih izposoj kupca,
-- začetek izposoje, vračilo koles in spremembe statusov,
-- izdelava standardnega prodajnega naročila (cena in popust iz prodajnih cenikov BC, če ima tip izposoje nastavljen artikel),
+- evidenca tipov izposoje in koles (status "Rented" upravlja izključno proces izposoje),
+- ceniki z obdobji veljavnosti in kontrolo prekrivanja,
+- izposoje z vrsticami, izračunom zneskov, omejitvijo aktivnih izposoj kupca in največjim številom dni izposoje,
+- ponoven izračun cen na vrsticah ob spremembi kupca ali datuma izposoje,
+- začetek izposoje, vračilo koles in spremembe statusov (z zaklepanjem zapisov pri sočasnem delu več uporabnikov),
+- izdelava standardnega prodajnega naročila (cena in popust iz prodajnih cenikov BC, če ima tip izposoje nastavljen artikel); ob brisanju neknjiženega naročila se povezava na izposoji počisti,
 - preklic izposoje z razlogom in korekcija dni po vračilu,
 - razširitev kartice kupca,
-- analiza izposoj s Query objektom,
-- poročili z Word in RDLC postavitvijo,
-- API za branje podatkov o kolesih,
-- XMLport za uvoz koles.
+- analiza aktivnih izposoj s Query objektom,
+- poročilo izposoj po kupcih z Word in RDLC postavitvijo,
+- API za branje podatkov o kolesih in izposojah,
+- XMLport za uvoz koles s povzetkom uvoženih in preskočenih zapisov,
+- permission set "BS Bike Rental" za dodelitev dostopa uporabnikom.
+
+## Prevodi
+
+Vsa besedila sporočil in napak so zapisana v Label-ih, napisi polj in objektov pa v Caption-ih. V `app.json` je vklopljena funkcija `TranslationFile`, zato se ob prevajanju generira datoteka `Translations/BSBikeRental.g.xlf`. Rešitev je tako pripravljena za prevod v slovenski jezik (sl-SI); datoteka `Translations/BSBikeRental.sl-SI.xlf` obstaja, vendar slovenski prevod v njej (še) ni izpolnjen.
 
 Razmislek o nadaljnjem razvoju je predstavljen v [FAZA8.md](FAZA8.md).

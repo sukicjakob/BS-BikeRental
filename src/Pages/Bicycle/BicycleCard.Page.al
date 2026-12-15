@@ -5,6 +5,7 @@ page 50103 "Bicycle Card"
     SourceTable = "Bicycle";
     Caption = 'Bicycle Card';
     ApplicationArea = All;
+    DelayedInsert = true;
 
     layout
     {
@@ -22,6 +23,7 @@ page 50103 "Bicycle Card"
                 field("Rental Type Code"; Rec."Rental Type Code")
                 {
                     ApplicationArea = All;
+                    ShowMandatory = true;
                 }
 
                 field(Description; Rec.Description)

@@ -58,9 +58,20 @@ page 50104 "Rental List"
                 Caption = 'Rental Report';
                 ApplicationArea = All;
                 Image = Report;
-                Promoted = true;
-                PromotedCategory = Report;
+                ToolTip = 'Prints an overview of rentals by customer.';
                 RunObject = report "Rental Report";
+            }
+        }
+
+        area(Promoted)
+        {
+            group(Category_Report)
+            {
+                Caption = 'Report';
+
+                actionref(PrintRentalReport_Promoted; PrintRentalReport)
+                {
+                }
             }
         }
     }

@@ -37,7 +37,6 @@ page 50101 "Rental Type Card"
                 field("Rental Item No."; Rec."Rental Item No.")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the service item that represents this rental type in sales price lists and on sales orders.';
                 }
 
                 field(MaxRentalDays; Rec."Max Rental Days")
@@ -49,11 +48,13 @@ page 50101 "Rental Type Card"
             group(DepositInfo)
             {
                 Caption = 'Deposit Info';
-                field(RequiresDeposit; Rec."Requires Deposit")
+
+                field(DepositAmount; Rec."Deposit Amount")
                 {
                     ApplicationArea = All;
                 }
-                field(DepositAmount; Rec."Deposit Amount")
+
+                field(RequiresDeposit; Rec."Requires Deposit")
                 {
                     ApplicationArea = All;
                 }

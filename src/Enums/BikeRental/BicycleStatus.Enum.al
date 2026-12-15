@@ -1,6 +1,8 @@
 
 enum 50100 "Bicycle Status"
 {
+    Caption = 'Bicycle Status';
+
     value(0; "Available")
     {
         Caption = 'Available';

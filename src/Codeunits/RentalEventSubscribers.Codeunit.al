@@ -1,5 +1,3 @@
-
-
 codeunit 50101 "Rental Event Subscribers"
 {
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnBeforePostSalesDoc', '', false, false)]
@@ -16,6 +14,31 @@ codeunit 50101 "Rental Event Subscribers"
 
         if RentalHeader.Status <> RentalHeader.Status::Returned then
             Error(RentalNotReturnedErr, SalesHeader."No.", RentalHeader."No.", RentalHeader.Status);
+    end;
+
+    [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterDeleteEvent', '', false, false)]
+    local procedure ClearSalesOrderNoOnAfterDeleteSalesHeader(var Rec: Record "Sales Header"; RunTrigger: Boolean)
+    var
+        RentalHeader: Record "Rental Header";
+        SalesInvoiceHeader: Record "Sales Invoice Header";
+    begin
+        if Rec.IsTemporary() then
+            exit;
+
+        if Rec."Document Type" <> Rec."Document Type"::Order then
+            exit;
+
+        RentalHeader.SetRange("Sales Order No.", Rec."No.");
+        if not RentalHeader.FindFirst() then
+            exit;
+
+        // Naročilo je bilo knjiženo: povezava ostane kot zgodovinski podatek
+        SalesInvoiceHeader.SetRange("Order No.", Rec."No.");
+        if not SalesInvoiceHeader.IsEmpty() then
+            exit;
+
+        RentalHeader."Sales Order No." := '';
+        RentalHeader.Modify();
     end;
 
     var

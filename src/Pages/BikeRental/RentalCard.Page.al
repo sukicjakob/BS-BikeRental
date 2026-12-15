@@ -29,6 +29,11 @@ page 50105 "Rental Card"
                 field("Customer No."; Rec."Customer No.")
                 {
                     ApplicationArea = All;
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                    end;
                 }
 
                 field(Status; Rec.Status)
@@ -40,7 +45,6 @@ page 50105 "Rental Card"
                 field("Cancellation Reason"; Rec."Cancellation Reason")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies why the rental was cancelled.';
                 }
             }
 
@@ -52,6 +56,11 @@ page 50105 "Rental Card"
                 field("Rental Date"; Rec."Rental Date")
                 {
                     ApplicationArea = All;
+
+                    trigger OnValidate()
+                    begin
+                        CurrPage.Update();
+                    end;
                 }
 
                 field("Expected Return Date"; Rec."Expected Return Date")
@@ -63,6 +72,24 @@ page 50105 "Rental Card"
                 {
                     ApplicationArea = All;
                     Editable = false;
+                }
+            }
+
+            group(Invoicing)
+            {
+                Caption = 'Invoicing';
+
+                field("Sales Order No."; Rec."Sales Order No.")
+                {
+                    ApplicationArea = All;
+
+                    trigger OnDrillDown()
+                    var
+                        SalesHeader: Record "Sales Header";
+                    begin
+                        if SalesHeader.Get(SalesHeader."Document Type"::Order, Rec."Sales Order No.") then
+                            Page.Run(Page::"Sales Order", SalesHeader);
+                    end;
                 }
             }
 
@@ -94,8 +121,6 @@ page 50105 "Rental Card"
             {
                 Caption = 'Start Rental';
                 ApplicationArea = All;
-                Promoted = true;
-                PromotedCategory = Process;
                 Enabled = Rec.Status = Rec.Status::Open;
                 ToolTip = 'Starts the rental. The bicycles on the rental become rented.';
                 Image = Start;
@@ -113,8 +138,6 @@ page 50105 "Rental Card"
             {
                 Caption = 'Process Return';
                 ApplicationArea = All;
-                Promoted = true;
-                PromotedCategory = Process;
                 Enabled = Rec.Status = Rec.Status::Active;
                 ToolTip = 'Processes the return of the bicycles and calculates the actual rental days.';
                 Image = ReturnOrder;
@@ -134,8 +157,6 @@ page 50105 "Rental Card"
                 Enabled = (Rec.Status = Rec.Status::Returned) and (Rec."Sales Order No." = '');
                 ApplicationArea = All;
                 Image = Order;
-                Promoted = true;
-                PromotedCategory = Process;
                 ToolTip = 'Create a sales order for the returned rental.';
 
                 trigger OnAction()
@@ -152,8 +173,6 @@ page 50105 "Rental Card"
                 Caption = 'Add Adjustment';
                 ApplicationArea = All;
                 Image = EditAdjustments;
-                Promoted = true;
-                PromotedCategory = Process;
                 Enabled = Rec.Status = Rec.Status::Returned;
                 ToolTip = 'Adds a negative rental adjustment and updates an existing open sales order.';
 
@@ -176,10 +195,8 @@ page 50105 "Rental Card"
                 Caption = 'Cancel Rental';
                 ApplicationArea = All;
                 Image = Cancel;
-                Promoted = true;
-                PromotedCategory = Process;
                 Enabled = CanCancel;
-                Tooltip = 'Cancels the rental. Rented bicycles become available again.';
+                ToolTip = 'Cancels the rental. Rented bicycles become available again.';
 
                 trigger OnAction()
                 var
@@ -194,6 +211,30 @@ page 50105 "Rental Card"
                     RentalManagement.CancelRental(Rec, CancelDialog.GetCancellationReason());
                     CurrPage.Update(false);
                 end;
+            }
+        }
+
+        area(Promoted)
+        {
+            group(Category_Process)
+            {
+                Caption = 'Process';
+
+                actionref(StartRental_Promoted; StartRental)
+                {
+                }
+                actionref(ProcessReturn_Promoted; ProcessReturn)
+                {
+                }
+                actionref(CreateSalesOrder_Promoted; CreateSalesOrder)
+                {
+                }
+                actionref(AddAdjustment_Promoted; AddAdjustment)
+                {
+                }
+                actionref(CancelRental_Promoted; CancelRental)
+                {
+                }
             }
         }
     }

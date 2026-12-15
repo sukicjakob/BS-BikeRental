@@ -1,6 +1,8 @@
 
 enum 50101 "Rental Status"
 {
+    Caption = 'Rental Status';
+
     value(0; "Open")
     {
         Caption = 'Open';
