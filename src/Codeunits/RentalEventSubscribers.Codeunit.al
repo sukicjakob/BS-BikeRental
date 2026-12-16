@@ -1,5 +1,9 @@
 codeunit 50101 "Rental Event Subscribers"
 {
+    // Naročniki se sprožijo pri knjiženju in brisanju vsakega prodajnega naročila, tudi pri uporabnikih
+    // brez permission seta izposoje. Zato ima codeunit sam pravice za branje in spreminjanje Rental Header.
+    Permissions = tabledata "Rental Header" = rm;
+
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnBeforePostSalesDoc', '', false, false)]
     local procedure CheckRentalStatusOnBeforePostSalesDoc(var SalesHeader: Record "Sales Header"; CommitIsSuppressed: Boolean; PreviewMode: Boolean; var HideProgressWindow: Boolean; var IsHandled: Boolean; var CalledBy: Integer)
     var

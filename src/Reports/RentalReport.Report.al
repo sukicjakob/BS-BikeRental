@@ -92,9 +92,13 @@ report 50100 "Rental Report"
 
             trigger OnPreDataItem()
             begin
-                // Filtre z request page (zavihek Rental Header) prepišemo samo enkrat, preden se dodajo povezave
+                // Filtre z request page (zavihek Rental Header) prepišemo samo enkrat, preden se dodajo povezave.
+                // Statusni filter (enak kot v DataItemTableView) nastavimo v ločeni skupini filtrov, da ne prepiše
+                // uporabnikovega filtra na statusu. Tako skupni znesek ustreza izpisanim izposojam.
                 RentalHeaderForTotal.CopyFilters(RentalHeader);
-                RentalHeaderForTotal.SetFilter(Status, '<>%1', RentalHeaderForTotal.Status::Cancelled);
+                RentalHeaderForTotal.FilterGroup(10);
+                RentalHeaderForTotal.SetFilter(Status, '%1|%2', RentalHeaderForTotal.Status::Active, RentalHeaderForTotal.Status::Returned);
+                RentalHeaderForTotal.FilterGroup(0);
                 RentalHeaderForTotal.SetAutoCalcFields("Total Amount");
             end;
 

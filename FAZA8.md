@@ -4,7 +4,7 @@
 
 1. **Vodenje koles:** Pri večjem številu zapisov bi bilo smiselno dodati še ključe za "Status", "Rental Type Code" in lokacijo. Prav tako bi glede na to, da imamo podatek o tem ali je kolo na servisu, bilo smiselno dodati tudi samo zgodovino servisov. Tako uporabniki lahko vedno vidijo kakšno kolo dobijo in kdaj je bilo servisirano.
 
-2. **Proces izposoje:** Poslovna logika aplikacije je v codeunitu "Rental Management". Ker sistem lahko hkrati uporablja več uporabnikov, se preverjanje razpoložljivosti in sprememba statusa kolesa izvedeta znotraj ene transakcije: akcije Start Rental, Process Return, Cancel Rental, Create Sales Order in Add Adjustment zaklenejo glavo izposoje (in kolesa) ter jo ponovno preberejo iz baze. Na ta način preprečimo, da bi si različni uporabniki sočasno izposodili isto kolo ali za isto izposojo ustvarili dve prodajni naročili.
+2. **Proces izposoje:** Poslovna logika aplikacije je v codeunitu "Rental Management". Ker sistem lahko hkrati uporablja več uporabnikov, se preverjanje razpoložljivosti in sprememba statusa kolesa izvedeta znotraj ene transakcije: akcije Start Rental, Process Return, Cancel Rental, Create Sales Order in Add Adjustment zaklenejo glavo izposoje ter jo ponovno preberejo iz baze; akcije, ki spreminjajo status koles (Start Rental, Process Return in Cancel Rental), zaklenejo tudi kolesa. Na ta način preprečimo, da bi si različni uporabniki sočasno izposodili isto kolo ali za isto izposojo ustvarili dve prodajni naročili.
 
 3. **Ceniki:** Za hitrejše iskanje veljavne cene in preverjanje prekrivanja je na tabeli Rental Price List dodan sestavljen ključ "Rental Type Code, Starting Date, Ending Date", ki pohitri poizvedbo za pridobitev podatkov.
 

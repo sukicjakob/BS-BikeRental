@@ -161,10 +161,12 @@ page 50105 "Rental Card"
 
                 trigger OnAction()
                 var
+                    SalesHeader: Record "Sales Header";
                     RentalManagement: Codeunit "Rental Management";
                 begin
-                    RentalManagement.CreateSalesOrder(Rec);
+                    RentalManagement.CreateSalesOrder(Rec, SalesHeader);
                     CurrPage.Update(false);
+                    Page.Run(Page::"Sales Order", SalesHeader);
                 end;
             }
 
@@ -178,8 +180,8 @@ page 50105 "Rental Card"
 
                 trigger OnAction()
                 var
-                    AdjustmentDialog: Page "Rental Adjustment Dialog";
                     RentalManagement: Codeunit "Rental Management";
+                    AdjustmentDialog: Page "Rental Adjustment Dialog";
                 begin
                     AdjustmentDialog.SetRentalNo(Rec."No.");
 
@@ -242,6 +244,12 @@ page 50105 "Rental Card"
     var
         RentalEditable: Boolean;
         CanCancel: Boolean;
+
+    trigger OnNewRecord(BelowxRec: Boolean)
+    begin
+        // Datum izposoje nastavimo že ob novem zapisu, da kontrola datumov velja od prvega vnosa
+        Rec."Rental Date" := WorkDate();
+    end;
 
     trigger OnAfterGetCurrRecord()
     begin

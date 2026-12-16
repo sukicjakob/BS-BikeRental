@@ -47,6 +47,11 @@ table 50103 "Rental Line"
                     Error(BicycleNotAvailableErr, BicycleRecord."No.", BicycleRecord.Status);
 
                 Description := BicycleRecord.Description;
+
+                // Na novi vrstici predlagamo število dni iz datumov na glavi izposoje
+                if xRec."Bicycle No." = '' then
+                    SuggestRentalDays();
+
                 SetDailyRate(BicycleRecord);
             end;
         }
@@ -63,6 +68,10 @@ table 50103 "Rental Line"
             ToolTip = 'Specifies the daily rate from the price list, rental type or sales price list.';
             trigger OnValidate()
             begin
+                // Negativna cena je dovoljena samo na vrsticah korekcij (Adjustment)
+                if ("Line Type" = "Line Type"::Rental) and ("Daily Rate" < 0) then
+                    Error(NegativeDailyRateErr);
+
                 CalculateLineAmount();
             end;
         }
@@ -72,6 +81,7 @@ table 50103 "Rental Line"
             Caption = 'Rental Days';
             ToolTip = 'Specifies the number of rental days. It is recalculated from the actual return date when the bicycles are returned.';
             MinValue = 1;
+            InitValue = 1;
 
             trigger OnValidate()
             begin
@@ -115,6 +125,11 @@ table 50103 "Rental Line"
         key(PK; "Rental No.", "Line No.")
         {
             Clustered = true;
+            SumIndexFields = "Line Amount";
+        }
+
+        key(RentalLineType; "Rental No.", "Line Type", "Bicycle No.")
+        {
         }
     }
 
@@ -127,6 +142,7 @@ table 50103 "Rental Line"
         RentalTypeNotFoundErr: Label 'Rental type %1 does not exist.', Comment = '%1 = Rental Type Code';
         NoSalesPriceErr: Label 'No sales price was found for item %1 (rental type %2).', Comment = '%1 = Item No., %2 = Rental Type Code';
         RentalNotOpenErr: Label 'Rental lines cannot be changed because rental %1 has status %2.', Comment = '%1 = Rental No., %2 = Rental status';
+        NegativeDailyRateErr: Label 'The daily rate on a rental line cannot be negative.';
         NoDailyRateErr: Label 'No valid price list exists for rental type %1 on %2 and the rental type has no daily rate.', Comment = '%1 = Rental Type Code, %2 = Rental Date';
 
     trigger OnInsert()
@@ -250,6 +266,21 @@ table 50103 "Rental Line"
             exit;
 
         SetDailyRate(BicycleRecord);
+    end;
+
+    local procedure SuggestRentalDays()
+    var
+        RentalHeaderRecord: Record "Rental Header";
+    begin
+        if not RentalHeaderRecord.Get("Rental No.") then
+            exit;
+
+        if (RentalHeaderRecord."Rental Date" = 0D) or (RentalHeaderRecord."Expected Return Date" = 0D) then
+            exit;
+
+        "Rental Days" := RentalHeaderRecord."Expected Return Date" - RentalHeaderRecord."Rental Date";
+        if "Rental Days" < 1 then
+            "Rental Days" := 1;
     end;
 
     local procedure EnsureRentalIsOpen()

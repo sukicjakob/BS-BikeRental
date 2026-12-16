@@ -25,4 +25,8 @@
         <RentalType>MTB</RentalType>
         <Description>Valid mountain bicycle</Description>
     </Bicycle>
+    <Bicycle>
+        <No>TEST-BIKE-04</No>
+        <RentalType>CITY</RentalType>
+    </Bicycle>
 </Bicycles>

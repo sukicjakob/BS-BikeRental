@@ -34,4 +34,13 @@ table 50105 "Rental Setup"
             Clustered = true;
         }
     }
+
+    var
+        RentalSetupMissingErr: Label 'The rental setup has not been created yet. Open the Rental Setup page and fill in the setup fields.';
+
+    procedure GetSetup()
+    begin
+        if not Get() then
+            Error(RentalSetupMissingErr);
+    end;
 }

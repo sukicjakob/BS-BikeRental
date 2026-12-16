@@ -31,7 +31,6 @@
     "TranslationFile"
   ],
   "supportedLocales": [
-    "en-US",
-    "sl-SI"
+    "en-US"
   ]
 }

@@ -248,6 +248,11 @@
           <note from="Developer" annotates="general" priority="2">%1 = Bicycle No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Rental Line - NamedType BicycleNotFoundErr</note>
         </trans-unit>
+        <trans-unit id="Table 1466212778 - NamedType 2018287687" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The daily rate on a rental line cannot be negative.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Rental Line - NamedType NegativeDailyRateErr</note>
+        </trans-unit>
         <trans-unit id="Table 1466212778 - NamedType 590012161" size-unit="char" translate="yes" xml:space="preserve">
           <source>No valid price list exists for rental type %1 on %2 and the rental type has no daily rate.</source>
           <note from="Developer" annotates="general" priority="2">%1 = Rental Type Code, %2 = Rental Date</note>
@@ -443,6 +448,11 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Rental Setup - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 602728561 - NamedType 140572626" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The rental setup has not been created yet. Open the Rental Setup page and fill in the setup fields.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Rental Setup - NamedType RentalSetupMissingErr</note>
+        </trans-unit>
         <trans-unit id="Table 602728561 - Field 2128035651 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the item used on sales orders for rental types that don't have their own rental item.</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -482,6 +492,11 @@
           <source>Rental type %1 cannot be deleted because it is currently used by bicycle %2.</source>
           <note from="Developer" annotates="general" priority="2">%1 = Rental Type Code, %2 = Bicycle No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Rental Type - NamedType RentalTypeDeleteNotAllowedErr</note>
+        </trans-unit>
+        <trans-unit id="Table 2572569964 - NamedType 1901719080" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rental type %1 cannot be deleted because it is used on price list %2.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Rental Type Code, %2 = Price List Code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Rental Type - NamedType RentalTypeUsedOnPriceListErr</note>
         </trans-unit>
         <trans-unit id="Table 2572569964 - Field 3004954119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
           <source>Specifies the code of the rental type.</source>
@@ -612,6 +627,11 @@
           <source>Rental %1 has no rental lines.</source>
           <note from="Developer" annotates="general" priority="2">%1 = Rental No.</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Rental Management - NamedType NoRentalLinesErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 1666565541 - NamedType 263704341" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rental %1 cannot be started before its rental date %2.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Rental No., %2 = Rental Date</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Rental Management - NamedType RentalDateInFutureErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 1666565541 - NamedType 3730855976" size-unit="char" translate="yes" xml:space="preserve">
           <source>Rental %1 must have status Active before it can be returned. Current status: %2</source>

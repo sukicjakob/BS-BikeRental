@@ -18,6 +18,7 @@ page 50108 "Rental Price Card"
                 field("Code"; Rec."Code")
                 {
                     ApplicationArea = All;
+                    ShowMandatory = true;
                 }
 
                 field("Description"; Rec."Description")

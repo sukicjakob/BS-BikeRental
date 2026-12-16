@@ -54,11 +54,8 @@ page 50106 "Rental Line Subpage"
                 field("Line Discount %"; Rec."Line Discount %")
                 {
                     ApplicationArea = All;
-
-                    trigger OnValidate()
-                    begin
-                        CurrPage.Update(true);
-                    end;
+                    // Popust določi sistem: iz prodajnega cenika BC ali 0, če tip kolesa nima artikla (Naloga 4.4)
+                    Editable = false;
                 }
 
                 field("Line Amount"; Rec."Line Amount")

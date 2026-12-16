@@ -20,7 +20,7 @@ table 50102 "Rental Header"
                 NoSeries: Codeunit "No. Series";
             begin
                 if "No." <> xRec."No." then begin
-                    RentalSetup.Get();
+                    RentalSetup.GetSetup();
                     NoSeries.TestManual(RentalSetup."Rental Nos.");
                     "No. Series" := '';
                 end;
@@ -125,6 +125,10 @@ table 50102 "Rental Header"
         key(CustomerStatus; "Customer No.", Status)
         {
         }
+
+        key(SalesOrder; "Sales Order No.")
+        {
+        }
     }
 
     var
@@ -141,7 +145,7 @@ table 50102 "Rental Header"
         NoSeries: Codeunit "No. Series";
     begin
         if "No." = '' then begin
-            RentalSetup.Get();
+            RentalSetup.GetSetup();
             RentalSetup.TestField("Rental Nos.");
             "No. Series" := RentalSetup."Rental Nos.";
             "No." := NoSeries.GetNextNo("No. Series");
@@ -149,6 +153,9 @@ table 50102 "Rental Header"
 
         if "Rental Date" = 0D then
             "Rental Date" := WorkDate();
+
+        if ("Expected Return Date" <> 0D) and ("Expected Return Date" < "Rental Date") then
+            Error(ReturnBeforeRentalDateErr);
     end;
 
     trigger OnDelete()
@@ -167,7 +174,7 @@ table 50102 "Rental Header"
         RentalSetup: Record "Rental Setup";
         NoSeries: Codeunit "No. Series";
     begin
-        RentalSetup.Get();
+        RentalSetup.GetSetup();
         RentalSetup.TestField("Rental Nos.");
         if NoSeries.LookupRelatedNoSeries(RentalSetup."Rental Nos.", OldRentalHeader."No. Series", "No. Series") then begin
             "No." := NoSeries.GetNextNo("No. Series");

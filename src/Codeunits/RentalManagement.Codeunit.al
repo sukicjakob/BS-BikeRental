@@ -17,6 +17,11 @@ codeunit 50100 "Rental Management"
 
         RentalHeader.TestField("Customer No.");
         RentalHeader.TestField("Rental Date");
+
+        // Izposoje ni mogoče začeti pred datumom izposoje, saj je kasneje ne bi bilo mogoče vrniti
+        if RentalHeader."Rental Date" > WorkDate() then
+            Error(RentalDateInFutureErr, RentalHeader."No.", RentalHeader."Rental Date");
+
         RentalHeader.CheckActiveRentalLimit();
         RentalLine.SetRange("Rental No.", RentalHeader."No.");
         RentalLine.SetRange("Line Type", RentalLine."Line Type"::Rental);
@@ -70,6 +75,7 @@ codeunit 50100 "Rental Management"
 
             RentalHeader.Status::Active:
                 begin
+                    BicycleRecord.LockTable();
                     RentalLine.SetRange("Rental No.", RentalHeader."No.");
                     RentalLine.SetRange("Line Type", RentalLine."Line Type"::Rental);
 
@@ -146,9 +152,8 @@ codeunit 50100 "Rental Management"
         RentalHeader.Modify(true);
     end;
 
-    procedure CreateSalesOrder(var RentalHeader: Record "Rental Header")
+    procedure CreateSalesOrder(var RentalHeader: Record "Rental Header"; var SalesHeader: Record "Sales Header")
     var
-        SalesHeader: Record "Sales Header";
         RentalLine: Record "Rental Line";
         SalesLine: Record "Sales Line";
         LineNo: Integer;
@@ -198,8 +203,6 @@ codeunit 50100 "Rental Management"
 
         RentalHeader."Sales Order No." := SalesHeader."No.";
         RentalHeader.Modify(true);
-
-        Page.Run(Page::"Sales Order", SalesHeader);
     end;
 
     procedure AddRentalAdjustment(var RentalHeader: Record "Rental Header"; BicycleNo: Code[20]; AdjustmentDays: Integer; AdjustmentReason: Text[100])
@@ -313,7 +316,7 @@ codeunit 50100 "Rental Management"
                 if RentalTypeRecord."Rental Item No." <> '' then
                     exit(RentalTypeRecord."Rental Item No.");
 
-        RentalSetup.Get();
+        RentalSetup.GetSetup();
         RentalSetup.TestField("Default Rental Item No.");
         exit(RentalSetup."Default Rental Item No.");
     end;
@@ -335,5 +338,6 @@ codeunit 50100 "Rental Management"
         SalesOrderNotFoundErr: Label 'Sales order %1 no longer exists. It may have been fully posted or deleted. No adjustment was added.', Comment = '%1 = Sales Order No.';
         DailyRateZeroErr: Label 'The daily rate for bicycle %1 must be greater than 0.', Comment = '%1 = Bicycle No.';
         TooManyAdjustmentDaysErr: Label 'Only %1 additional days can be deducted for bicycle %2.', Comment = '%1 = Number of days, %2 = Bicycle No.';
+        RentalDateInFutureErr: Label 'Rental %1 cannot be started before its rental date %2.', Comment = '%1 = Rental No., %2 = Rental Date';
         MaxRentalDaysExceededErr: Label 'Bicycle %1 cannot be rented for more than %2 days.', Comment = '%1 = Bicycle No., %2 = Max Rental Days';
 }

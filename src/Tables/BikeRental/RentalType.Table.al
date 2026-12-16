@@ -54,6 +54,7 @@ table 50100 "Rental Type"
         {
             Caption = 'Deposit Amount';
             ToolTip = 'Specifies the deposit amount. Enter the amount before you select Requires Deposit.';
+            MinValue = 0;
 
             trigger OnValidate()
             begin
@@ -81,13 +82,19 @@ table 50100 "Rental Type"
     trigger OnDelete()
     var
         Bicycle: Record Bicycle;
+        RentalPriceList: Record "Rental Price List";
     begin
         Bicycle.SetRange("Rental Type Code", Code);
         if Bicycle.FindFirst() then
             Error(RentalTypeDeleteNotAllowedErr, Code, Bicycle."No.");
+
+        RentalPriceList.SetRange("Rental Type Code", Code);
+        if RentalPriceList.FindFirst() then
+            Error(RentalTypeUsedOnPriceListErr, Code, RentalPriceList.Code);
     end;
 
     var
         DepositAmountErr: Label 'Deposit Amount must be greater than 0 when a deposit is required. Enter the Deposit Amount before you select Requires Deposit.';
         RentalTypeDeleteNotAllowedErr: Label 'Rental type %1 cannot be deleted because it is currently used by bicycle %2.', Comment = '%1 = Rental Type Code, %2 = Bicycle No.';
+        RentalTypeUsedOnPriceListErr: Label 'Rental type %1 cannot be deleted because it is used on price list %2.', Comment = '%1 = Rental Type Code, %2 = Price List Code';
 }
