@@ -26,14 +26,14 @@ table 50103 "Rental Line"
 
             trigger OnValidate()
             var
-                BicycleRecord: Record "Bicycle";
+                Bicycle: Record Bicycle;
                 ExistingRentalLine: Record "Rental Line";
             begin
-                if not BicycleRecord.Get("Bicycle No.") then
+                if not Bicycle.Get("Bicycle No.") then
                     Error(BicycleNotFoundErr, "Bicycle No.");
 
-                if BicycleRecord."Rental Type Code" = '' then
-                    Error(NoRentalTypeErr, BicycleRecord."No.");
+                if Bicycle."Rental Type Code" = '' then
+                    Error(NoRentalTypeErr, Bicycle."No.");
 
                 ExistingRentalLine.SetRange("Rental No.", "Rental No.");
                 ExistingRentalLine.SetRange("Line Type", "Line Type"::Rental);
@@ -43,16 +43,16 @@ table 50103 "Rental Line"
                 if not ExistingRentalLine.IsEmpty() then
                     Error(BicycleAlreadyOnRentalErr, "Bicycle No.", "Rental No.");
 
-                if BicycleRecord.Status <> BicycleRecord.Status::Available then
-                    Error(BicycleNotAvailableErr, BicycleRecord."No.", BicycleRecord.Status);
+                if Bicycle.Status <> Bicycle.Status::Available then
+                    Error(BicycleNotAvailableErr, Bicycle."No.", Bicycle.Status);
 
-                Description := BicycleRecord.Description;
+                Description := Bicycle.Description;
 
                 // Na novi vrstici predlagamo število dni iz datumov na glavi izposoje
                 if xRec."Bicycle No." = '' then
                     SuggestRentalDays();
 
-                SetDailyRate(BicycleRecord);
+                SetDailyRate(Bicycle);
             end;
         }
 
@@ -134,10 +134,10 @@ table 50103 "Rental Line"
     }
 
     var
-        BicycleNotFoundErr: Label 'Bicycle with number %1 does not exist.', Comment = '%1 = Bicycle No.';
+        BicycleNotFoundErr: Label 'Bicycle %1 does not exist.', Comment = '%1 = Bicycle No.';
         NoRentalTypeErr: Label 'Bicycle %1 does not have a rental type.', Comment = '%1 = Bicycle No.';
         BicycleAlreadyOnRentalErr: Label 'Bicycle %1 is already present on rental %2.', Comment = '%1 = Bicycle No., %2 = Rental No.';
-        BicycleNotAvailableErr: Label 'Bicycle %1 is not available. Current status: %2.', Comment = '%1 = Bicycle No., %2 = Bicycle status';
+        BicycleNotAvailableErr: Label 'Bicycle %1 is not available for rental. Current status: %2.', Comment = '%1 = Bicycle No., %2 = Bicycle status';
         RentalHeaderNotFoundErr: Label 'Rental header %1 does not exist.', Comment = '%1 = Rental No.';
         RentalTypeNotFoundErr: Label 'Rental type %1 does not exist.', Comment = '%1 = Rental Type Code';
         NoSalesPriceErr: Label 'No sales price was found for item %1 (rental type %2).', Comment = '%1 = Item No., %2 = Rental Type Code';
@@ -169,128 +169,128 @@ table 50103 "Rental Line"
         "Line Amount" := GrossAmount - Round(GrossAmount * "Line Discount %" / 100);
     end;
 
-    local procedure SetDailyRate(BicycleRecord: Record Bicycle)
+    local procedure SetDailyRate(Bicycle: Record Bicycle)
     var
-        RentalHeaderRecord: Record "Rental Header";
+        RentalHeader: Record "Rental Header";
     begin
-        if not RentalHeaderRecord.Get("Rental No.") then
+        if not RentalHeader.Get("Rental No.") then
             Error(RentalHeaderNotFoundErr, "Rental No.");
 
-        SetDailyRate(BicycleRecord, RentalHeaderRecord);
+        SetDailyRate(Bicycle, RentalHeader);
     end;
 
-    local procedure SetDailyRate(BicycleRecord: Record Bicycle; RentalHeaderRecord: Record "Rental Header")
+    local procedure SetDailyRate(Bicycle: Record Bicycle; RentalHeader: Record "Rental Header")
     var
-        RentalTypeRecord: Record "Rental Type";
+        RentalType: Record "Rental Type";
     begin
-        if not RentalTypeRecord.Get(BicycleRecord."Rental Type Code") then
-            Error(RentalTypeNotFoundErr, BicycleRecord."Rental Type Code");
+        if not RentalType.Get(Bicycle."Rental Type Code") then
+            Error(RentalTypeNotFoundErr, Bicycle."Rental Type Code");
 
-        if RentalTypeRecord."Rental Item No." <> '' then
-            ApplySalesPrice(RentalHeaderRecord, RentalTypeRecord)
+        if RentalType."Rental Item No." <> '' then
+            ApplySalesPrice(RentalHeader, RentalType)
         else begin
             Validate("Line Discount %", 0);
-            Validate("Daily Rate", GetDailyRateFromRentalPriceList(RentalHeaderRecord, RentalTypeRecord));
+            Validate("Daily Rate", GetDailyRateFromRentalPriceList(RentalHeader, RentalType));
         end;
     end;
 
-    procedure RecalculateDailyRate(RentalHeaderRecord: Record "Rental Header")
+    procedure RecalculateDailyRate(RentalHeader: Record "Rental Header")
     var
-        BicycleRecord: Record Bicycle;
+        Bicycle: Record Bicycle;
     begin
         if "Line Type" <> "Line Type"::Rental then
             exit;
 
-        if not BicycleRecord.Get("Bicycle No.") then
+        if not Bicycle.Get("Bicycle No.") then
             exit;
 
-        SetDailyRate(BicycleRecord, RentalHeaderRecord);
+        SetDailyRate(Bicycle, RentalHeader);
     end;
 
-    local procedure ApplySalesPrice(RentalHeaderRecord: Record "Rental Header"; RentalTypeRecord: Record "Rental Type")
+    local procedure ApplySalesPrice(RentalHeader: Record "Rental Header"; RentalType: Record "Rental Type")
     var
         RentalPriceCalculation: Codeunit "Rental Price Calculation";
         DailyRate: Decimal;
         LineDiscountPct: Decimal;
     begin
-        RentalHeaderRecord.TestField("Customer No.");
+        RentalHeader.TestField("Customer No.");
 
         RentalPriceCalculation.GetSalesPrice(
-            RentalHeaderRecord."Customer No.",
-            RentalTypeRecord."Rental Item No.",
-            RentalHeaderRecord."Rental Date",
+            RentalHeader."Customer No.",
+            RentalType."Rental Item No.",
+            RentalHeader."Rental Date",
             "Rental Days",
             DailyRate,
             LineDiscountPct
         );
 
         if DailyRate <= 0 then
-            Error(NoSalesPriceErr, RentalTypeRecord."Rental Item No.", RentalTypeRecord.Code);
+            Error(NoSalesPriceErr, RentalType."Rental Item No.", RentalType.Code);
 
         Validate("Daily Rate", DailyRate);
         Validate("Line Discount %", LineDiscountPct);
     end;
 
-    local procedure GetDailyRateFromRentalPriceList(RentalHeaderRecord: Record "Rental Header"; RentalTypeRecord: Record "Rental Type"): Decimal
+    local procedure GetDailyRateFromRentalPriceList(RentalHeader: Record "Rental Header"; RentalType: Record "Rental Type"): Decimal
     var
-        RentalPriceListRecord: Record "Rental Price List";
+        RentalPriceList: Record "Rental Price List";
     begin
-        RentalPriceListRecord.SetRange("Rental Type Code", RentalTypeRecord.Code);
-        RentalPriceListRecord.SetFilter("Starting Date", '<=%1', RentalHeaderRecord."Rental Date");
-        RentalPriceListRecord.SetFilter("Ending Date", '>=%1', RentalHeaderRecord."Rental Date");
+        RentalPriceList.SetRange("Rental Type Code", RentalType.Code);
+        RentalPriceList.SetFilter("Starting Date", '<=%1', RentalHeader."Rental Date");
+        RentalPriceList.SetFilter("Ending Date", '>=%1', RentalHeader."Rental Date");
 
-        if RentalPriceListRecord.FindFirst() then
-            exit(RentalPriceListRecord."Daily Rate");
+        if RentalPriceList.FindFirst() then
+            exit(RentalPriceList."Daily Rate");
 
-        if RentalTypeRecord."Daily Rate" <= 0 then
-            Error(NoDailyRateErr, RentalTypeRecord.Code, RentalHeaderRecord."Rental Date");
+        if RentalType."Daily Rate" <= 0 then
+            Error(NoDailyRateErr, RentalType.Code, RentalHeader."Rental Date");
 
-        exit(RentalTypeRecord."Daily Rate");
+        exit(RentalType."Daily Rate");
     end;
 
     local procedure UpdateDailyRateForRentalDays()
     var
-        BicycleRecord: Record Bicycle;
-        RentalTypeRecord: Record "Rental Type";
+        Bicycle: Record Bicycle;
+        RentalType: Record "Rental Type";
     begin
         if "Line Type" <> "Line Type"::Rental then
             exit;
 
-        if not BicycleRecord.Get("Bicycle No.") then
+        if not Bicycle.Get("Bicycle No.") then
             exit;
 
-        if not RentalTypeRecord.Get(BicycleRecord."Rental Type Code") then
+        if not RentalType.Get(Bicycle."Rental Type Code") then
             exit;
 
-        if RentalTypeRecord."Rental Item No." = '' then
+        if RentalType."Rental Item No." = '' then
             exit;
 
-        SetDailyRate(BicycleRecord);
+        SetDailyRate(Bicycle);
     end;
 
     local procedure SuggestRentalDays()
     var
-        RentalHeaderRecord: Record "Rental Header";
+        RentalHeader: Record "Rental Header";
     begin
-        if not RentalHeaderRecord.Get("Rental No.") then
+        if not RentalHeader.Get("Rental No.") then
             exit;
 
-        if (RentalHeaderRecord."Rental Date" = 0D) or (RentalHeaderRecord."Expected Return Date" = 0D) then
+        if (RentalHeader."Rental Date" = 0D) or (RentalHeader."Expected Return Date" = 0D) then
             exit;
 
-        "Rental Days" := RentalHeaderRecord."Expected Return Date" - RentalHeaderRecord."Rental Date";
+        "Rental Days" := RentalHeader."Expected Return Date" - RentalHeader."Rental Date";
         if "Rental Days" < 1 then
             "Rental Days" := 1;
     end;
 
     local procedure EnsureRentalIsOpen()
     var
-        RentalHeaderRecord: Record "Rental Header";
+        RentalHeader: Record "Rental Header";
     begin
-        if not RentalHeaderRecord.Get("Rental No.") then
+        if not RentalHeader.Get("Rental No.") then
             Error(RentalHeaderNotFoundErr, "Rental No.");
 
-        if RentalHeaderRecord.Status <> RentalHeaderRecord.Status::Open then
-            Error(RentalNotOpenErr, "Rental No.", RentalHeaderRecord.Status);
+        if RentalHeader.Status <> RentalHeader.Status::Open then
+            Error(RentalNotOpenErr, "Rental No.", RentalHeader.Status);
     end;
 }

@@ -12,7 +12,7 @@ page 50101 "Rental Type Card"
         {
             group(GeneralInfo)
             {
-                Caption = 'General info';
+                Caption = 'General Info';
 
                 field(Code; Rec."Code")
                 {

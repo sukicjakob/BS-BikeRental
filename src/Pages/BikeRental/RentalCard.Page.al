@@ -185,10 +185,11 @@ page 50105 "Rental Card"
                 begin
                     AdjustmentDialog.SetRentalNo(Rec."No.");
 
-                    if AdjustmentDialog.RunModal() = Action::OK then begin
-                        RentalManagement.AddRentalAdjustment(Rec, AdjustmentDialog.GetBicycleNo(), AdjustmentDialog.GetAdjustmentDays(), AdjustmentDialog.GetReason());
-                        CurrPage.Update(false);
-                    end;
+                    if AdjustmentDialog.RunModal() <> Action::OK then
+                        exit;
+
+                    RentalManagement.AddRentalAdjustment(Rec, AdjustmentDialog.GetBicycleNo(), AdjustmentDialog.GetAdjustmentDays(), AdjustmentDialog.GetReason());
+                    CurrPage.Update(false);
                 end;
             }
 

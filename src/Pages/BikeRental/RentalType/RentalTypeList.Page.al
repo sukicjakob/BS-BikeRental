@@ -3,7 +3,7 @@ page 50100 "Rental Type List"
 {
     PageType = List;
     SourceTable = "Rental Type";
-    CardPageID = "Rental Type Card";
+    CardPageId = "Rental Type Card";
     Caption = 'Rental Type List';
     ApplicationArea = All;
     UsageCategory = Lists;

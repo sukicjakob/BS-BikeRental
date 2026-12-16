@@ -184,26 +184,23 @@ table 50102 "Rental Header"
 
     procedure CheckActiveRentalLimit()
     var
-        CustomerRecord: Record Customer;
-        RentalHeaderRecord: Record "Rental Header";
-        ActiveRentalCount: Integer;
+        Customer: Record Customer;
+        ActiveRentalHeader: Record "Rental Header";
     begin
         if "Customer No." = '' then
             exit;
 
-        if not CustomerRecord.Get("Customer No.") then
+        Customer.SetLoadFields("Max Active Rentals");
+        if not Customer.Get("Customer No.") then
             Error(CustomerNotFoundErr, "Customer No.");
 
-        if CustomerRecord."Max Active Rentals" = 0 then
+        if Customer."Max Active Rentals" = 0 then
             Error(RentalsNotAllowedErr, "Customer No.");
 
-        RentalHeaderRecord.SetRange("Customer No.", "Customer No.");
-        RentalHeaderRecord.SetRange("Status", "Rental Status"::Active);
-
-        ActiveRentalCount := RentalHeaderRecord.Count();
-
-        if ActiveRentalCount >= CustomerRecord."Max Active Rentals" then
-            Error(MaxActiveRentalsErr, "Customer No.", CustomerRecord."Max Active Rentals");
+        ActiveRentalHeader.SetRange("Customer No.", "Customer No.");
+        ActiveRentalHeader.SetRange(Status, Status::Active);
+        if ActiveRentalHeader.Count() >= Customer."Max Active Rentals" then
+            Error(MaxActiveRentalsErr, "Customer No.", Customer."Max Active Rentals");
     end;
 
     local procedure RecalculateRentalLinePrices()

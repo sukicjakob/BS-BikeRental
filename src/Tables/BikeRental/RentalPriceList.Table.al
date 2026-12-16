@@ -36,8 +36,7 @@ table 50104 "Rental Price List"
 
             trigger OnValidate()
             begin
-                if ("Ending Date" <> 0D) and ("Starting Date" > "Ending Date")
-                then
+                if ("Ending Date" <> 0D) and ("Starting Date" > "Ending Date") then
                     Error(StartingAfterEndingErr);
             end;
         }
@@ -49,8 +48,7 @@ table 50104 "Rental Price List"
 
             trigger OnValidate()
             begin
-                if ("Starting Date" <> 0D) and ("Ending Date" < "Starting Date")
-                then
+                if ("Starting Date" <> 0D) and ("Ending Date" < "Starting Date") then
                     Error(EndingBeforeStartingErr);
             end;
         }

@@ -30,29 +30,16 @@ xmlport 50100 "Bicycle Import"
 
                 trigger OnBeforeInsertRecord()
                 var
-                    RentalTypeRecord: Record "Rental Type";
-                    ExistingBicycle: Record "Bicycle";
+                    BicycleRentalType: Record "Rental Type";
                 begin
-                    if BicycleRecord."No." = '' then begin
-                        SkippedCount += 1;
-                        currXMLport.Skip();
-                        exit;
-                    end;
-
-                    if ExistingBicycle.Get(BicycleRecord."No.") then begin
-                        SkippedCount += 1;
-                        currXMLport.Skip();
-                        exit;
-                    end;
-
-                    if not RentalTypeRecord.Get(BicycleRecord."Rental Type Code") then begin
+                    if not CanImportBicycle(BicycleRentalType) then begin
                         SkippedCount += 1;
                         currXMLport.Skip();
                         exit;
                     end;
 
                     if BicycleRecord.Description = '' then
-                        BicycleRecord.Description := RentalTypeRecord.Description;
+                        BicycleRecord.Description := BicycleRentalType.Description;
 
                     BicycleRecord.Status := BicycleRecord.Status::Available;
                     ImportedCount += 1;
@@ -65,6 +52,20 @@ xmlport 50100 "Bicycle Import"
     begin
         if GuiAllowed() then
             Message(ImportSummaryMsg, ImportedCount, SkippedCount);
+    end;
+
+    // Kolo uvozimo samo, če ima številko, še ne obstaja in ima obstoječo vrsto kolesa
+    local procedure CanImportBicycle(var BicycleRentalType: Record "Rental Type"): Boolean
+    var
+        ExistingBicycle: Record Bicycle;
+    begin
+        if BicycleRecord."No." = '' then
+            exit(false);
+
+        if ExistingBicycle.Get(BicycleRecord."No.") then
+            exit(false);
+
+        exit(BicycleRentalType.Get(BicycleRecord."Rental Type Code"));
     end;
 
     var

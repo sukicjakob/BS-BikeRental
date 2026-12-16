@@ -23,10 +23,10 @@ table 50101 "Bicycle"
 
             trigger OnValidate()
             var
-                RentalTypeRecord: Record "Rental Type";
+                RentalType: Record "Rental Type";
             begin
-                if RentalTypeRecord.Get("Rental Type Code") then
-                    Description := RentalTypeRecord.Description;
+                if RentalType.Get("Rental Type Code") then
+                    Description := RentalType.Description;
             end;
         }
 
@@ -102,13 +102,11 @@ table 50101 "Bicycle"
         RentalLine: Record "Rental Line";
     begin
         RentalLine.SetRange("Bicycle No.", "No.");
-
         if RentalLine.FindSet() then
             repeat
                 if RentalHeader.Get(RentalLine."Rental No.") then
                     if RentalHeader.Status in [RentalHeader.Status::Open, RentalHeader.Status::Active] then
                         Error(BicycleIsOnRentalErr, "No.", RentalHeader."No.", RentalHeader.Status);
-
-            until RentalLine.Next() = 0
+            until RentalLine.Next() = 0;
     end;
 }

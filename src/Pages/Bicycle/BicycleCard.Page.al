@@ -13,7 +13,7 @@ page 50103 "Bicycle Card"
         {
             group(GeneralInfo)
             {
-                Caption = 'General info';
+                Caption = 'General Info';
 
                 field("No."; Rec."No.")
                 {

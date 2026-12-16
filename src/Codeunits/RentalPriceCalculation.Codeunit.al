@@ -33,17 +33,15 @@ codeunit 50102 "Rental Price Calculation"
             RentalDays := 1;
 
         TempSalesLine.Init();
-
         TempSalesLine."Document Type" := TempSalesHeader."Document Type";
         TempSalesLine."Document No." := TempSalesHeader."No.";
         TempSalesLine."Line No." := 10000;
         TempSalesLine.SetSalesHeader(TempSalesHeader);
         TempSalesLine.Insert();
 
-        TempSalesLine.Validate("Type", TempSalesLine.Type::Item);
+        TempSalesLine.Validate(Type, TempSalesLine.Type::Item);
         TempSalesLine.Validate("No.", ItemNo);
-        TempSalesLine.Validate("Quantity", RentalDays);
-
+        TempSalesLine.Validate(Quantity, RentalDays);
         TempSalesLine.Modify();
     end;
 }

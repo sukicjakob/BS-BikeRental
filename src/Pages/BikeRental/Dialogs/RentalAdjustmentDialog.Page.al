@@ -16,7 +16,7 @@ page 50110 "Rental Adjustment Dialog"
                 {
                     ApplicationArea = All;
                     Caption = 'Bicycle No.';
-                    ToolTip = 'Specifies the bicycle affected by the adjustment';
+                    ToolTip = 'Specifies the bicycle affected by the adjustment.';
 
                     trigger OnLookup(var Text: Text): Boolean
                     var

@@ -1,6 +1,6 @@
 # BSBikeRental
 
-AL razširitev za Microsoft Dynamics 365 Business Central, ki podpira proces izposoje koles. V rešitvi je implementiranih vseh 8 faz opisanih v [AL_PROGRAMIRANJE_NALOGA_dopolnjena_v4.pdf](AL_PROGRAMIRANJE_NALOGA_dopolnjena_v4.pdf).
+AL razširitev za Microsoft Dynamics 365 Business Central, ki podpira proces izposoje koles. V rešitvi je implementiranih vseh 8 faz opisanih v [AL_PROGRAMIRANJE_NALOGA_dopolnjena_v5.pdf](AL_PROGRAMIRANJE_NALOGA_dopolnjena_v5.pdf).
 
 ## Okolje
 

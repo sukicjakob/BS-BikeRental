@@ -3,7 +3,7 @@ page 50102 "Bicycle List"
 {
     PageType = List;
     SourceTable = "Bicycle";
-    CardPageID = "Bicycle Card";
+    CardPageId = "Bicycle Card";
     Caption = 'Bicycle List';
     ApplicationArea = All;
     UsageCategory = Lists;
