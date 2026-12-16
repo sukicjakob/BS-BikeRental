@@ -24,7 +24,7 @@ Testna datoteka za uvoz koles z veljavnimi in neveljavnimi zapisi je [TestData/B
 - poročilo izposoj po kupcih z Word in RDLC postavitvijo,
 - API za branje podatkov o kolesih in izposojah,
 - XMLport za uvoz koles s povzetkom uvoženih in preskočenih zapisov,
-- permission set "BS Bike Rental" za dodelitev dostopa uporabnikom; codeunit z naročniki dogodkov ima lastne pravice nad tabelo Rental Header, zato knjiženje in brisanje prodajnih naročil deluje tudi za uporabnike brez tega permission seta.
+- permission set "BS Bike Rental" za dodelitev dostopa uporabnikom; naročnika dogodkov imata inherentne pravice (InherentPermissions) nad tabelo Rental Header, zato knjiženje in brisanje prodajnih naročil deluje tudi za uporabnike brez tega permission seta.
 
 ## Prevodi
 

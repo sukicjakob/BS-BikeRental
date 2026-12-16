@@ -1,9 +1,11 @@
 codeunit 50101 "Rental Event Subscribers"
 {
     // Naročniki se sprožijo pri knjiženju in brisanju vsakega prodajnega naročila, tudi pri uporabnikih
-    // brez permission seta izposoje. Zato ima codeunit sam pravice za branje in spreminjanje Rental Header.
+    // brez permission seta izposoje. Zato imata naročnika inherentne pravice za branje in spreminjanje
+    // Rental Header (InherentPermissions), ki veljajo ne glede na pravice uporabnika.
     Permissions = tabledata "Rental Header" = rm;
 
+    [InherentPermissions(PermissionObjectType::TableData, Database::"Rental Header", 'rm')]
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Sales-Post", 'OnBeforePostSalesDoc', '', false, false)]
     local procedure CheckRentalStatusOnBeforePostSalesDoc(var SalesHeader: Record "Sales Header"; CommitIsSuppressed: Boolean; PreviewMode: Boolean; var HideProgressWindow: Boolean; var IsHandled: Boolean; var CalledBy: Integer)
     var
@@ -20,6 +22,7 @@ codeunit 50101 "Rental Event Subscribers"
             Error(RentalNotReturnedErr, SalesHeader."No.", RentalHeader."No.", RentalHeader.Status);
     end;
 
+    [InherentPermissions(PermissionObjectType::TableData, Database::"Rental Header", 'rm')]
     [EventSubscriber(ObjectType::Table, Database::"Sales Header", 'OnAfterDeleteEvent', '', false, false)]
     local procedure ClearSalesOrderNoOnAfterDeleteSalesHeader(var Rec: Record "Sales Header"; RunTrigger: Boolean)
     var
