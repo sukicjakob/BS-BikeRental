@@ -1,0 +1,36 @@
+{
+  "id": "VSTAVITE-SVOJ-GUID",
+  "name": "BSBikeRental",
+  "publisher": "Default Publisher",
+  "version": "1.0.0.0",
+  "brief": "Bicycle rental management for Business Central.",
+  "description": "Manages bicycles, rental types, seasonal price lists and rentals, including start, return, cancellation and adjustment of rentals, sales order creation, analysis, reports, a read-only API and XML import of bicycles.",
+  "privacyStatement": "",
+  "EULA": "",
+  "help": "",
+  "url": "",
+  "logo": "",
+  "dependencies": [],
+  "screenshots": [],
+  "platform": "1.0.0.0",
+  "application": "28.0.0.0",
+  "idRanges": [
+    {
+      "from": 50100,
+      "to": 50149
+    }
+  ],
+  "resourceExposurePolicy": {
+    "allowDebugging": true,
+    "allowDownloadingSource": true,
+    "includeSourceInSymbolFile": true
+  },
+  "runtime": "17.0",
+  "features": [
+    "NoImplicitWith",
+    "TranslationFile"
+  ],
+  "supportedLocales": [
+    "en-US"
+  ]
+}

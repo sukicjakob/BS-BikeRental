@@ -1,0 +1,152 @@
+table 50102 "Rental Header"
+{
+    Caption = 'Rental Header';
+    DataClassification = CustomerContent;
+    LookupPageId = "Rental List";
+    DrillDownPageId = "Rental List";
+
+    fields
+    {
+        field(1; "No."; Code[20])
+        {
+            Caption = 'No.';
+            ToolTip = 'Specifies the number of the rental.';
+
+            trigger OnValidate()
+            var
+                RentalSetup: Record "Rental Setup";
+                NoSeries: Codeunit "No. Series";
+            begin
+                if "No." <> xRec."No." then begin
+                    RentalSetup.GetSetup();
+                    NoSeries.TestManual(RentalSetup."Rental Nos.");
+                    "No. Series" := '';
+                end;
+            end;
+        }
+
+        field(2; "Customer No."; Code[20])
+        {
+            Caption = 'Customer No.';
+            ToolTip = 'Specifies the customer who rents the bicycles.';
+            NotBlank = true;
+            TableRelation = Customer."No.";
+        }
+
+        field(3; "Rental Date"; Date)
+        {
+            Caption = 'Rental Date';
+            ToolTip = 'Specifies the date when the rental starts.';
+
+            trigger OnValidate()
+            begin
+                if ("Expected Return Date" <> 0D) and ("Rental Date" > "Expected Return Date") then
+                    Error(RentalDateAfterReturnErr);
+            end;
+        }
+
+        field(4; "Expected Return Date"; Date)
+        {
+            Caption = 'Expected Return Date';
+            ToolTip = 'Specifies the date when the bicycles are expected to be returned.';
+
+            trigger OnValidate()
+            begin
+                if ("Rental Date" <> 0D) and ("Expected Return Date" <> 0D) and ("Expected Return Date" < "Rental Date") then
+                    Error(ReturnBeforeRentalDateErr);
+            end;
+        }
+
+        field(5; "Actual Return Date"; Date)
+        {
+            Caption = 'Actual Return Date';
+            ToolTip = 'Specifies the date when the bicycles were returned. It is set by the Process Return action.';
+        }
+
+        field(6; Status; Enum "Rental Status")
+        {
+            Caption = 'Status';
+            ToolTip = 'Specifies the status of the rental.';
+            InitValue = Open;
+        }
+
+        field(7; "Total Amount"; Decimal)
+        {
+            Caption = 'Total Amount';
+            ToolTip = 'Specifies the total amount of all rental lines, including adjustments.';
+            FieldClass = FlowField;
+            CalcFormula = Sum("Rental Line"."Line Amount" where("Rental No." = field("No.")));
+            Editable = false;
+        }
+
+        field(9; "No. Series"; Code[20])
+        {
+            Caption = 'No. Series';
+            Editable = false;
+            TableRelation = "No. Series";
+        }
+
+        field(10; "Cancellation Reason"; Text[100])
+        {
+            Caption = 'Cancellation Reason';
+            ToolTip = 'Specifies why the rental was cancelled.';
+            Editable = false;
+        }
+    }
+
+    keys
+    {
+        key(PK; "No.")
+        {
+            Clustered = true;
+        }
+    }
+
+    var
+        RentalDateAfterReturnErr: Label 'Rental Date cannot be after the Expected Return Date.';
+        ReturnBeforeRentalDateErr: Label 'Expected Return Date cannot be before the Rental Date.';
+        RentalDeleteNotAllowedErr: Label 'Rental %1 in status %2 cannot be deleted.', Comment = '%1 = Rental No., %2 = Rental Status Code';
+
+    trigger OnInsert()
+    var
+        RentalSetup: Record "Rental Setup";
+        NoSeries: Codeunit "No. Series";
+    begin
+        if "No." = '' then begin
+            RentalSetup.GetSetup();
+            RentalSetup.TestField("Rental Nos.");
+            "No. Series" := RentalSetup."Rental Nos.";
+            "No." := NoSeries.GetNextNo("No. Series");
+        end;
+
+        if "Rental Date" = 0D then
+            "Rental Date" := WorkDate();
+
+        if ("Expected Return Date" <> 0D) and ("Expected Return Date" < "Rental Date") then
+            Error(ReturnBeforeRentalDateErr);
+    end;
+
+    trigger OnDelete()
+    var
+        RentalLine: Record "Rental Line";
+    begin
+        if not (Status in [Status::Open, Status::Cancelled]) then
+            Error(RentalDeleteNotAllowedErr, "No.", Status);
+
+        RentalLine.SetRange("Rental No.", "No.");
+        RentalLine.DeleteAll(false);
+    end;
+
+    procedure AssistEdit(OldRentalHeader: Record "Rental Header"): Boolean
+    var
+        RentalSetup: Record "Rental Setup";
+        NoSeries: Codeunit "No. Series";
+    begin
+        RentalSetup.GetSetup();
+        RentalSetup.TestField("Rental Nos.");
+        if NoSeries.LookupRelatedNoSeries(RentalSetup."Rental Nos.", OldRentalHeader."No. Series", "No. Series") then begin
+            "No." := NoSeries.GetNextNo("No. Series");
+            exit(true);
+        end;
+    end;
+}
