@@ -1,6 +1,6 @@
 # AL_VODNIK – stanje dela
 
-Zadnja posodobitev: 18. 12. 2026 (krog 3: ureditev za predajo novozaposlenim, paket za novinca)
+Zadnja posodobitev: 29. 12. 2026 (krog 5: drugi krog komentarjev Eme in Jakoba)
 
 ## Vir resnice od zdaj naprej
 
@@ -11,7 +11,7 @@ Zadnja posodobitev: 18. 12. 2026 (krog 3: ureditev za predajo novozaposlenim, pa
 | Faza | Napisana | Korakov | Preverjena s prehodi | Zgrajena in preverjena pri Jakobu |
 |---|---|---|---|---|
 | UVOD | da | – | da | ne |
-| FAZA 1 – Osnovni podatki | da | 27 | da | ne |
+| FAZA 1 – Osnovni podatki | da | 25 | da | ne |
 | FAZA 2 – Izposoja | da | 46 | da | ne |
 | FAZA 3 – Analitika | da | 21 | da | ne |
 | FAZA 4 – Cenik | da | 31 | da | ne |
@@ -20,7 +20,7 @@ Zadnja posodobitev: 18. 12. 2026 (krog 3: ureditev za predajo novozaposlenim, pa
 | FAZA 7 – Integracije | da | 21 | da | ne |
 | FAZA 8 – Za razmislek | da (samo vprašanja iz naloge) | – | – | – |
 
-Skupaj **197 korakov, 197 strani** (PDF iz Worda, po krogu 3), 127 blokov kode, 64 oznak za slike.
+Skupaj **195 korakov, 219 strani** (PDF iz Worda, po krogu 5), 126 blokov kode, 70 slik z napisom (oznake za slike, nekatere že s sliko) in kazalo slik.
 
 ## Izhodi
 
@@ -32,7 +32,7 @@ Skupaj **197 korakov, 197 strani** (PDF iz Worda, po krogu 3), 127 blokov kode, 
 | Paket za novinca | `Vodnik/AL_VODNIK_paket.zip` (mapa `Vodnik` z DOCX, PDF in `koda_po_fazah/`) |
 | Orodja (ne uporabljajo se več) | `Vodnik/orodja/` |
 
-V `koda_po_fazah/fazaN/app.json` je namesto GUID-a besedilo `VSTAVITE-SVOJ-GUID`. Datoteke so CRLF, brez praznih vrstic na začetku in koncu. Od FAZE 3 naprej vsebujejo tudi `src/Layouts/RentalReport.docx` in `.rdl` (bajtno enaki referenci).
+V `koda_po_fazah/fazaN/app.json` je namesto GUID-a besedilo `VSTAVITE-SVOJ-GUID`. Mape nimajo več `.gitignore` (Korak 1.0.4 je bil odstranjen v krogu 4). Datoteke so CRLF, brez praznih vrstic na začetku in koncu. Od FAZE 3 naprej vsebujejo tudi `src/Layouts/RentalReport.docx` in `.rdl` (bajtno enaki referenci).
 
 ## Kako je preverjeno (krog 2)
 
@@ -70,6 +70,31 @@ DOCX je urejen neposredno (skripta na odstavkih, brez ponovne gradnje iz `orodja
 - **Paket:** `Vodnik/AL_VODNIK_paket.zip` = `Vodnik/AL_VODNIK.docx`, `Vodnik/AL_VODNIK.pdf`, `Vodnik/koda_po_fazah/faza1…7` (185 datotek, brez `orodja/` in `STATUS.md`). Ob vsaki spremembi DOCX/PDF ga je treba narediti znova.
 - **Preverjeno:** kodni odstavki (3993) so po stilu, besedilu, runih, senčenju in keepNext enaki kot pred krogom; trije prehodi od nič na končnem DOCX: 197 korakov brez napak, faze 1–7 identične `koda_po_fazah`, rezultat enak `src/` (35 datotek, app.json razen id); PDF iz Worda (kazalo posodobljeno) ima 197 strani, 127 blokov enakih DOCX, 0 napak postavitve, en označen prelom (1.2.2), 38 praznin > 120 pt (uredi Jakob). V dokumentu ni »Namig«, »neobvezen korak«, »v5« ali »dopolnjen«.
 
+## Krog 4: komentarji Eme Seražin (24. 12. 2026)
+
+Osnova je Jakobova verzija s komentarji (`krog4/komentarji.docx`, z njegovimi ročnimi spremembami in slikami). Vse odločitve so v `krog4/odlocitve_komentarji.md`, skripte v `krog4/skripte/` (`uredi4.py` vnese vse spremembe, `mesta.py` opise mest, `dopolnitve.py` nov prikaz dopolnitev).
+
+- **Mesto vstavljanja (glavni cilj):** vse dopolnitve so prikazane znova: nad vsakim delom so sive glave elementov (polje, trigger, procedura, akcija …), nov element je v celoti rumen (brez »zdrsnjenih« vrstic, npr. 2.6.3), »Kaj naredite« pri vseh 83 korakih z dopolnitvami z besedami pove, kam gre koda. Uvod: sive glave, vrstni red ni pomemben, Postopek s Ctrl+P / Ctrl+F, projekt se prevede šele po vseh rumenih vrsticah koraka.
+- **Varščina (sprememba `src/`, Jakobova odločitev):** na kartici je Requires Deposit pred Deposit Amount, Deposit Amount je `Editable = Rec."Requires Deposit"`, kartica z označeno varščino brez zneska se ne zapre (OnQueryClosePage, nov Label), ob označitvi ni več preverjanja. `src/` se prevede brez napak in opozoril, `Translations/BSBikeRental.g.xlf` je osvežen. Vodnik: okvir 1.1, 1.1.2, 1.3.1, 1.4.1, okvir 1.5, preizkus 1.5.2. **SLIKA 1.5-a je treba posneti znova** (nova napaka ob zapiranju kartice).
+- **Okolje:** sklic na navodila »Priprava razvojnega okolja – postopki« (BS-TP-001); 1.0.1 (pot `C:\Projects\…`, F1, brez točke Hello World), 1.0.4 (launch.json: ime containerja, breakOnError, okvir o napačnem imenu, objava s F5), 1.0.3 postopek za GUID. Bloka kode za launch.json ni: pokažeta ga Jakobovi sliki.
+- **Prečrtano v Jakobovi verziji in odstranjeno:** razdelek o snippetih in tabela bližnjic v uvodu, Korak 1.0.4 (.gitignore, tudi iz `koda_po_fazah` in strukture projekta), Korak 1.5.1. Koraki 1.0.5 in 1.5.2–1.5.6 so preštevilčeni.
+- **Bližnjice:** uvedene postopoma: FAZA 1 osnovne (v uvodu faze in ob prvi uporabi), FAZA 2 Ctrl+Space, FAZA 3 F12, FAZA 4 Ctrl+Shift+F, FAZA 5 Ctrl+. .
+- **Ostalo:** paket se razširi zunaj mape projekta (zakaj), 1.1.1 postopek z New File, Ctrl+S, belim krogcem in okvirjem »Če se projekt ne prevede«, Preverjanje razloži Ctrl+Shift+B; v vseh Razlagah je del pred pomišljajem krepek; 2.1.11 razlaga vrstni red v `var`; delovni datum D je opredeljen v 2.5 in nastavljen po korakih v 2.5.3 (z okvirjem za vrnitev), sklici v 2.7 in 6.5. Nove oznake slik: 1.0-c, 1.0-d, 1.1-a, 2.5-d. Komentarji so odstranjeni.
+- **Preverjeno:** trije prehodi od nič na končnem DOCX (`orodja/prehod.py` zdaj podpira samostojne sive glave): 195 korakov brez napak, faze 1–7 identične `koda_po_fazah`, rezultat enak `src/` (35 datotek, app.json razen id). PDF iz Worda (kazalo posodobljeno): 213 strani, 126 blokov enakih DOCX, 0 napak postavitve, 5 označenih prelomov blokov, 48 praznin > 120 pt (uredi Jakob). Jakobove slike in rdeči okvirji na njih so na mestu. Paket: 178 datotek.
+
+## Krog 5: drugi krog komentarjev (29. 12. 2026)
+
+Osnova je `AL_VODNIK.docx` po krogu 4 z Jakobovimi ročnimi spremembami. Vse odločitve so v `krog4/odlocitve_krog5.md`, primerjava z zeleno označenimi spremembami v `krog5/primerjava_krog5.docx/.pdf`.
+
+- **Obarvanje kode:** pravilo »nova vrstica rumena, obstoječa siva, izbrisana rdeče prečrtana« je preverjeno in popravljeno v vseh blokih; dolgi bloki so razbiti z oznako »1. del od N« / »nadaljevanje« (8 prelomov, vključno s 6.4.14).
+- **Imena:** imena iz Business Centrala (strani, polja, gumbi, vrednosti) so v »…«, imena iz kode v pisavi kode. Akcije v postopkih so »gumb«, s potjo v meniju (npr. gumb »Process« → »Start Rental«, »Report« → »Rental Report«).
+- **Kje smo:** postopki povedo, na kateri strani se korak začne; dodan stavek o F5 in o posnetku zaslona (Win+Shift+S).
+- **Datumi:** demo licenca dovoli samo datume od novembra do februarja, zato so vsi preizkusi v tem obdobju (ceniki AUTUMN 1.–30. 11. 2026, MTB-WINTER 1. 12. 2026–31. 1. 2027, FAZA 7 december 2026–februar 2027). Opozorila o tem so v uvodu in v korakih s tabelami.
+- **Ceniki (4.5.3):** najprej vklop nove izkušnje prodajnih cen (Feature Management), nato dva prodajna cenika (»Bike rental 2026-2027« za vse stranke in »Rental discount 10000«) v dveh tabelah, preverjanje Sales Unit of Measure; v 4.6.4 okvir »Če Business Central javi, da cene ne najde«.
+- **6.5.4:** dodana točka 8 (uspešna korekcija za BIKE-002), posledično popravljeni 6.5.5–6.5.8 in slike 6.5-c/d.
+- **Napisi in kazalo slik:** pod vsako oznako za sliko je napis (slog Caption, »Slika N.N-x: …«), ki ostane, ko oznako zamenjate s sliko; Jakobovi sliki launch.json imata napisa 1.0-e in 1.0-f. Za kazalom vsebine je »Kazalo slik« (polje TOC \c, posodobi se z desnim klikom → Update Field).
+- **Preverjeno:** trije prehodi od nič na končnem DOCX: 195 korakov brez napak, faze 1–7 identične `koda_po_fazah`, rezultat enak `src/`. PDF iz Worda: 219 strani, 126 blokov enakih DOCX, 0 napak postavitve. Koda in `koda_po_fazah` se v tem krogu nista spremenili.
+
 ## Odločitve
 
 - Oblika koraka: **Kaj naredite / Zakaj / (Postopek) / Datoteka + Koda / Razlaga / Preverjanje**, pri preizkusih **Postopek / Pričakovan rezultat**. Koraki so `Korak F.N.K` (Heading 3, niso v kazalu).
@@ -81,7 +106,7 @@ DOCX je urejen neposredno (skripta na odstavkih, brez ponovne gradnje iz `orodja
 - Stanja faz so izračunana nazaj iz `src/` (faza 7 = `src/`), vsaka faza je dodala natanko dele, ki ji pripadajo po izvirni nalogi. Kjer del potrebuje objekt iz kasnejše faze, je prestavljen (spodaj).
 - DODATNO zahteve so izvedene vse, ki jih ima referenčna rešitev, in so v vodniku obvezne (oznaka DODATNO je samo informacija, da gre za razširitev osnovne naloge). DODATNO v 3.2 (skupni znesek vseh izpisanih izposoj) ni izvedena, ker je `src/` nima; vodnik to pove.
 - Postavitvi poročila: prevajalnik ju ustvari sam ob prvi gradnji z lastnostmi postavitve (3.3.1), novinec ju oblikuje sam (3.3.2–3.3.3), nato ju zamenja z referenčnima iz `Vodnik/koda_po_fazah/faza3/src/Layouts/` (3.3.4). Word postavitev med prevajanjem ne sme biti odprta.
-- Testni podatki se nadaljujejo čez faze: vrste CITY/MTB/ROAD in kolesa BIKE-001…005 iz FAZE 1, stranka 10000, serija RENT (RENT00001), ceniki CITY-SUMMER/MTB-SUMMER/ROAD-SUMMER/MTB-WINTER, artikel RENT-CITY in prodajni cenik »Bike rental 2026«, artikel RENTAL (FAZA 6), testni uporabnik RENTALTEST (FAZA 7). Preizkusi FAZE 4 tečejo z delovnim datumom 15. 12. 2026, FAZE 7 s 1. 6. 2026.
+- Testni podatki se nadaljujejo čez faze: vrste CITY/MTB/ROAD in kolesa BIKE-001…005 iz FAZE 1, stranka 10000, serija RENT (RENT00001), ceniki CITY-AUTUMN/MTB-AUTUMN/ROAD-AUTUMN/MTB-WINTER, artikel RENT-CITY in prodajna cenika »Bike rental 2026-2027« in »Rental discount 10000«, artikel RENTAL (FAZA 6), testni uporabnik RENTALTEST (FAZA 7). Vsi datumi preizkusov so med novembrom in februarjem (omejitev demo licence, krog 5).
 - FAZA 8 je samo razdelek »Za razmislek« z vprašanji iz izvirne naloge, brez odgovorov, korakov in kode. Vsebina `FAZA8.md` ni uporabljena; navodilo naloge za zapis v FAZA8.md/README je nadomeščeno z »zapišite in predstavite mentorju«.
 
 ## Odstopanja od izvirne naloge po fazah
@@ -111,7 +136,7 @@ DOCX je urejen neposredno (skripta na odstavkih, brez ponovne gradnje iz `orodja
 2. Obvezni datumi s TestField v OnInsert/OnModify (ne NotBlank).
 3. Naloga 4.3 po korakih: najprej dve preobremenjeni proceduri SetDailyRate brez spremembe obnašanja, nato cenik, nato ponoven izračun.
 4. Naloga 4.4 (DODATNO) izvedena v celoti v 7 korakih; Process Return ostane brez spremembe (razloženo v 4.4.6). Naloga 4.5 je brez kode (BC nastavitve).
-5. Predlagani podatki cenikov in prodajnih cenikov; preizkus 4.6 z delovnim datumom 15. 12. 2026.
+5. Predlagani podatki cenikov in prodajnih cenikov; preizkus 4.6 z datumi v novembru 2026 in februarju 2027 (demo licenca).
 
 **FAZA 5**
 1. Dodan Korak 5.2.2 (objava in pogled kartice stranke).
@@ -139,23 +164,29 @@ DOCX je urejen neposredno (skripta na odstavkih, brez ponovne gradnje iz `orodja
 | Oznaka | Opis | Korak |
 |---|---|---|
 | SLIKA 1.0-a | Raziskovalec v VS Code z novim projektom, ki ga je ustvaril AL: Go! | 1.0.1 |
-| SLIKA 1.0-b | Raziskovalec v VS Code po prvem prevajanju: mape .alpackages, .vscode in Translations ter paket .app | 1.0.5 |
+| SLIKA 1.0-b | Raziskovalec v VS Code po prvem prevajanju: mape .alpackages, .vscode in Translations ter paket .app | 1.0.4 |
+| SLIKA 1.0-c | izpis v oknu Output po uspešnem prevajanju (Success) in mapa .alpackages s simboli | 1.0.4 |
+| SLIKA 1.0-d | Business Central v brskalniku po prvi objavi | 1.0.4 |
+| SLIKA 1.0-e | Datoteka launch.json, kot jo ustvari AL: Go! (strežnik http://bcserver) (slika že vstavljena) | 1.0.4 |
+| SLIKA 1.0-f | Datoteka launch.json z imenom containerja (http://BCSandbox) in container BCSandbox v Docker Desktop (slika že vstavljena) | 1.0.4 |
+| SLIKA 1.1-a | zavihek neshranjene datoteke z belim krogcem | 1.1.1 |
 | SLIKA 1.3-a | Iskalnik Business Central z zadetkom Rental Type List | 1.3.8 |
-| SLIKA 1.3-b | Prazen seznam Rental Type List z akcijo New | 1.3.8 |
+| SLIKA 1.3-b | Prazen seznam Rental Type List z gumbom New | 1.3.8 |
 | SLIKA 1.4-a | Kartica Rental Type Card za vrsto MTB z vnesenim zneskom varščine | 1.4.1 |
 | SLIKA 1.4-b | Seznam Rental Type List s tremi vnesenimi vrstami koles | 1.4.1 |
 | SLIKA 1.4-c | Kartica Bicycle Card z odprtim seznamom za izbiro vrste kolesa | 1.4.2 |
 | SLIKA 1.4-d | Seznam Bicycle List s petimi kolesi | 1.4.2 |
-| SLIKA 1.5-a | Napaka ob označitvi Requires Deposit brez zneska varščine | 1.5.3 |
-| SLIKA 1.5-b | Napaka ob ročni nastavitvi statusa Rented na kartici kolesa | 1.5.5 |
-| SLIKA 1.5-c | Napaka ob brisanju vrste kolesa, ki jo uporablja kolo | 1.5.6 |
+| SLIKA 1.5-a | Napaka ob zapiranju kartice z označeno varščino brez zneska | 1.5.2 |
+| SLIKA 1.5-b | Napaka ob ročni nastavitvi statusa Rented na kartici kolesa | 1.5.4 |
+| SLIKA 1.5-c | Napaka ob brisanju vrste kolesa, ki jo uporablja kolo | 1.5.5 |
 | SLIKA 2.3-a | Prazna stran Rental Setup s poljem Rental Nos. v skupini Numbering | 2.3.5 |
 | SLIKA 2.4-a | Stran No. Series z vrstico RENT in stran No. Series Lines z začetno številko RENT00001 | 2.4.2 |
 | SLIKA 2.4-b | Stran Rental Setup z izbrano serijo RENT | 2.4.3 |
 | SLIKA 2.4-c | Kartica Rental Card nove izposoje RENT00001 s statusom Open | 2.4.4 |
 | SLIKA 2.5-a | Kartica izposoje z dvema vrsticama in Total Amount 120 | 2.5.1 |
-| SLIKA 2.5-b | Kartica izposoje s statusom Active: polja in vrstice niso urejljivi, Start Rental ni omogočena | 2.5.2 |
+| SLIKA 2.5-b | Kartica izposoje s statusom Active: polja in vrstice niso urejljivi, gumb Start Rental ni omogočen | 2.5.2 |
 | SLIKA 2.5-c | Vrnjena izposoja: Actual Return Date, Rental Days 2 in Total Amount 80 | 2.5.3 |
+| SLIKA 2.5-d | My Settings s poljem Work Date | 2.5.3 |
 | SLIKA 2.6-a | Dialog Cancel Rental s številko izposoje in razlogom preklica | 2.6.5 |
 | SLIKA 2.7-a | Napaka ob drugem dodajanju istega kolesa na izposojo | 2.7.2 |
 | SLIKA 3.1-a | Iskalnik Business Central z zadetkom Active Rentals Analysis | 3.1.4 |
@@ -171,16 +202,16 @@ DOCX je urejen neposredno (skripta na odstavkih, brez ponovne gradnje iz `orodja
 | SLIKA 4.2-a | Kartica Rental Price Card z označenimi obveznimi polji | 4.2.5 |
 | SLIKA 4.2-b | Seznam Rental Price List s štirimi ceniki | 4.2.5 |
 | SLIKA 4.5-a | Kartica artikla RENT-CITY s Type = Service, Base Unit of Measure = DAY in knjižnima skupinama | 4.5.2 |
-| SLIKA 4.5-b | Prodajni cenik Bike rental 2026 z dvema vrsticama za RENT-CITY in statusom Active | 4.5.3 |
+| SLIKA 4.5-b | Prodajni cenik Bike rental 2026-2027 z dvema vrsticama za RENT-CITY in statusom Active | 4.5.3 |
 | SLIKA 4.5-c | Kartica Rental Type Card za vrsto CITY z izpolnjenim poljem Rental Item No. | 4.5.4 |
 | SLIKA 4.6-a | Napaka ob shranjevanju cenika s prekrivajočim se obdobjem | 4.6.1 |
-| SLIKA 4.6-b | Kartica izposoje z vrsticama MTB in ROAD po spremembi Rental Date na poletni datum | 4.6.2 |
+| SLIKA 4.6-b | Kartica izposoje z vrsticama MTB in ROAD po spremembi Rental Date na novembrski datum | 4.6.2 |
 | SLIKA 4.6-c | Vrstica izposoje za kolo CITY s ceno in popustom iz prodajnega cenika | 4.6.4 |
 | SLIKA 4.6-d | Vrnjena izposoja z ponovno izračunano ceno vrstice CITY in nespremenjeno ceno vrstice MTB | 4.6.5 |
 | SLIKA 5.2-a | Kartica stranke s skupino Rental Information na koncu kartice | 5.2.2 |
 | SLIKA 5.4-a | Skupina Rental Information na kartici stranke 10000 z odprto izbiro Preferred Rental Type | 5.4.1 |
 | SLIKA 5.4-b | Napaka ob vnosu stranke z Max Active Rentals = 0 na izposojo | 5.4.2 |
-| SLIKA 5.4-c | Napaka ob akciji Start Rental, ko je stranka dosegla največje število aktivnih izposoj | 5.4.4 |
+| SLIKA 5.4-c | Napaka ob gumbu Start Rental, ko je stranka dosegla največje število aktivnih izposoj | 5.4.4 |
 | SLIKA 5.4-d | Rental List s filtrom na stranko 10000: izposoje s statusi Returned, Cancelled in Active | 5.4.6 |
 | SLIKA 6.1-a | Kartica artikla RENTAL: Type Service, Base Unit of Measure DAY in knjižni skupini na zavihku Costs & Posting | 6.1.1 |
 | SLIKA 6.1-b | General Posting Setup z vrstico za knjižno skupino stranke in artikla RENTAL ter izpolnjenim Sales Account | 6.1.2 |
@@ -189,21 +220,34 @@ DOCX je urejen neposredno (skripta na odstavkih, brez ponovne gradnje iz `orodja
 | SLIKA 6.3-b | Find entries za knjižen prodajni račun: knjižbe kupca (Cust. Ledger Entry) in glavne knjige (G/L Entry) | 6.3.3 |
 | SLIKA 6.4-a | Dialog Add Rental Adjustment s privzetim številom dni 1 | 6.4.15 |
 | SLIKA 6.4-b | Lookup stran Select Rental Bicycle s kolesi izposoje | 6.4.15 |
-| SLIKA 6.5-a | Kartica izposoje B s skupino Invoicing in izpolnjenim Sales Order No.; akciji Create Sales Order in Cancel Rental nista omogočeni | 6.5.2 |
+| SLIKA 6.5-a | Kartica izposoje B s skupino Invoicing in izpolnjenim Sales Order No.; gumba Create Sales Order in Cancel Rental nista omogočena | 6.5.2 |
 | SLIKA 6.5-b | Napaka ob korekciji z več dnevi, kot jih ima originalna vrstica | 6.5.4 |
-| SLIKA 6.5-c | Vrstice izposoje B z novo vrstico tipa Adjustment, negativno dnevno ceno in razlogom v opisu | 6.5.4 |
-| SLIKA 6.5-d | Poročilo Rental Report z vrsticama korekcij pri izposoji B | 6.5.8 |
-| SLIKA 7.2-a | Seznam Bicycle List z akcijo Import Bicycles v vrstici z akcijami | 7.2.5 |
+| SLIKA 6.5-c | Vrstice izposoje B z dvema vrsticama tipa Adjustment, negativno dnevno ceno in razlogom v opisu | 6.5.4 |
+| SLIKA 6.5-d | Poročilo Rental Report s tremi vrsticami korekcij pri izposoji B | 6.5.8 |
+| SLIKA 7.2-a | Seznam Bicycle List z gumbom Import Bicycles v meniju Process | 7.2.5 |
 | SLIKA 7.3-a | Postman: nova zahteva GET z izbrano prijavo Basic Auth na zavihku Authorization | 7.3.1 |
 | SLIKA 7.3-b | Postman: odgovor zahteve …/api/v2.0/companies z označenim id podjetja Cronus | 7.3.2 |
 | SLIKA 7.3-c | Postman: odgovor zahteve …/bicycles s seznamom koles v obliki JSON | 7.3.3 |
 | SLIKA 7.3-d | Postman: odgovor zahteve POST na …/bicycles s statusom napake in objektom error | 7.3.4 |
-| SLIKA 7.4-a | Okno za nalaganje datoteke ob zagonu akcije Import Bicycles | 7.4.1 |
+| SLIKA 7.4-a | Okno za nalaganje datoteke ob zagonu uvoza Import Bicycles | 7.4.1 |
 | SLIKA 7.4-b | Sporočilo s povzetkom uvoza: Imported bicycles: 3, Skipped records: 3 | 7.4.1 |
 | SLIKA 7.4-c | Kartica uporabnika RENTALTEST z dodeljenima permission setoma BS BIKE RENTAL in D365 BUS FULL ACCESS | 7.4.2 |
 | SLIKA 7.4-d | Postman: odgovor zahteve …/rentals za novo izposojo s statusom Returned in zneskom totalAmount | 7.4.4 |
 
-Oznake so v dokumentu rdeče, črtkano obrobljene, oblike `[SLIKA N.N-x: opis]`. Jakob jih zamenja s slikami.
+Oznake so v dokumentu rdeče, črtkano obrobljene, oblike `[SLIKA N.N-x: opis]`, pod vsako je napis »Slika N.N-x: opis«. Jakob oznako zamenja s sliko, napis ostane.
+
+## Naslednji korak: gradnja »kot novinec« (dogovor 30. 12. 2026)
+
+Krog 5 je zadnji krog urejanja; `AL_VODNIK.docx` velja za končno verzijo. Naslednji korak je preizkus v novem chatu:
+
+- Claude gradi aplikacijo **izključno po `Vodnik/AL_VODNIK.docx`**, korak za korakom, kot novinec: kodo vpiše natanko tako, kot piše, nič iz `src/`, `koda_po_fazah/` ali spomina. Kar ni jasno ali se ne prevede, je napaka vodnika.
+- **Kodo izvede Claude** (datoteke, prevajanje, objava). **V BC klika Jakob v FAZAH 1–3, 5 in 7**, strogo po besedilu vodnika, in sporoči, kaj ni jasno ali se ne zgodi tako, kot piše. **V FAZAH 4 in 6 klika Claude** (vgrajeni brskalnik, Jakob se prijavi), ker je tam največ novega besedila iz kroga 5. Posnetke zaslona dela Jakob. To je zadnji pregled vodnika (dogovor 30. 12. 2026).
+- Prevajanje in objava: PowerShell z BcContainerHelper (`Compile-AppInBcContainer`, `Publish-BcContainerApp`), enakovredno Ctrl+Shift+B / F5. Koraki, vezani na sam VS Code (AL: Go!, F1, Problems, Ctrl+Space), se preverijo vsebinsko; za te in za posnetke VS Code pokliče Jakoba.
+- BC: `http://BCNovinec/BC/`. Ko klika Jakob, Claude pri vsakem koraku navede, katere točke izvesti, in čaka na rezultat.
+- Mapa za gradnjo: **nova, prazna mapa** (predlog `C:\Users\jakob.sukic\Projects\BS_BikeRental-Novinec`). Mape `Projects\BS_BikeRental-Vodnik` se ne dotikamo.
+- Container: `BCNovinec` (BC 28, lokalni Docker Desktop, brez BSBikeRental), ustvarjen 30. 12. 2026.
+- DOCX ureja naenkrat samo eden: Jakob vstavlja slike, Claude popravke besedila zbira in jih vnese, ko Jakob DOCX zapre. Popravki so označeni (primerjava z zelenimi spremembami), na koncu PDF, ZIP in STATUS.
+- Kontrolni seznam kroga 5 (`krog5/kontrolni_seznam_krog5.docx`) se s tem preveri sproti; točke BC so v FAZAH 4 in 6.
 
 ## Naslednji koraki
 

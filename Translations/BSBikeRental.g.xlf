@@ -484,7 +484,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Rental Type - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2572569964 - NamedType 2341980763" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Deposit Amount must be greater than 0 when a deposit is required. Enter the Deposit Amount before you select Requires Deposit.</source>
+          <source>Deposit Amount must be greater than 0 when a deposit is required.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Rental Type - NamedType DepositAmountErr</note>
         </trans-unit>
@@ -519,7 +519,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Rental Type - Field Daily Rate - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2572569964 - Field 3597311424 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies the deposit amount. Enter the amount before you select Requires Deposit.</source>
+          <source>Specifies the deposit amount. You can enter it only when Requires Deposit is selected.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Rental Type - Field Deposit Amount - Property ToolTip</note>
         </trans-unit>
@@ -559,7 +559,7 @@
           <note from="Xliff Generator" annotates="general" priority="3">Table Rental Type - Field Rental Item No. - Property Caption</note>
         </trans-unit>
         <trans-unit id="Table 2572569964 - Field 3483797434 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
-          <source>Specifies whether a deposit is required for this rental type.</source>
+          <source>Specifies whether a deposit is required for this rental type. Select it before you enter the Deposit Amount.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Rental Type - Field Requires Deposit - Property ToolTip</note>
         </trans-unit>
@@ -1027,6 +1027,11 @@
           <source>Rental Type Card</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Rental Type Card - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1936480280 - NamedType 415261167" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Rental type %1 requires a deposit. Enter a Deposit Amount greater than 0, or clear Requires Deposit.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Rental Type Code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Rental Type Card - NamedType DepositAmountMissingErr</note>
         </trans-unit>
         <trans-unit id="Page 1936480280 - Control 1320553154 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Deposit Info</source>

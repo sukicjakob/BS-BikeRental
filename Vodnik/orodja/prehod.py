@@ -65,9 +65,17 @@ def apply_change(old_text, rows, where):
         segs.append(cur)
     lines = list(old)
     report = []
+    pos_prev = 0
     for seg in segs:
         anchor = [l for k, l in seg if k in ('ctx', 'del')]
         repl = [l for k, l in seg if k in ('ctx', 'new')]
+        if not any(k in ('new', 'del') for k, _ in seg):
+            # glava elementa (samo sive vrstice): prva pojavitev za prejšnjim delom, poišče se s Ctrl+F
+            occ = [p for p in count(lines, anchor) if p >= pos_prev]
+            assert occ, f'{where}: glave {anchor[:1]} ni za prejšnjim delom'
+            pos_prev = occ[0] + len(anchor)
+            report.append(f'glava {anchor[0].strip()[:30]}')
+            continue
         assert any(k == 'new' or k == 'del' for k, _ in seg) or True
         pos_old = count(old, anchor)
         pos = count(lines, anchor)
@@ -79,7 +87,9 @@ def apply_change(old_text, rows, where):
         before = [l for k, l in seg[:first_new]]
         assert any(re.search(r'[A-Za-z0-9]', l) for l in before) or pos_old[0] == 0, f'{where}: pred spremembo ni vsebinske vrstice sidra'
         i = pos[0]
+        assert i >= pos_prev, f'{where}: sidro je pred glavo elementa'
         lines[i:i + len(anchor)] = repl
+        pos_prev = i + len(repl)
         report.append(f'sidro {len(anchor)} vrstic, +{sum(1 for k, _ in seg if k == "new")}')
     return '\n'.join(lines), report
 

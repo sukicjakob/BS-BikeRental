@@ -1,0 +1,18 @@
+# Krog 5 – odločitve (komentarji Eme, 29. 12. 2026)
+- #2 (+#933): vsa imena iz BC v besedilu v »…« (polja, strani, akcije, vrednosti, zavihki); imena iz kode v pisavi za kodo brez narekovajev; bloki kode in naslovi korakov nespremenjeni. POTRJENO.
+- #218: v vodniku ni napake (okvirja premaknjena samo v primerjavi). Jakob bo okvirje risal na posnetke. POTRJENO.
+- #402: dolge bloke prelomiti na smiselnem mestu (1.3.1 pred trigger OnQueryClosePage); pregledati vseh 5 prelomov. POTRJENO.
+- #733: ostane Ctrl+Shift+B; v uvod (Postopek) stavek, da lahko kadar koli preverite tudi s F5 (prevede in objavi). POTRJENO.
+- #771–#776: možnost A – oblikovanje ostane vaja, natančnejši postopek (mapa src/Layouts, odpiranje v Wordu, Developer v Wordu, Report Builder File → Open, View → Properties). Report Builder je že nameščen (ne opisujemo prenosa). POTRJENO.
+- #774: naslovi slik (slog Caption) pod vsak okvir [SLIKA] in pod že vstavljene slike + kazalo slik za kazalom vsebine. POTRJENO.
+- #779/#805: demo licenca dovoli samo datume v nov–feb. F3 sept→dec (1.–6. 12. 2026); SUMMER→AUTUMN (1.–30. 11. 2026, iste cene), MTB-WINTER 1. 12. 2026–31. 1. 2027; 4.6.2: 15.7→15. 11. 2026, 15.10→15. 2. 2027; TEST-1/TEST-2 v dec 2027; TEST-PL 1. 11. 2026–28. 2. 2027; prodajna cenika od 1. 12. 2026, napaka s 15. 11. 2026; 7.4.4 1. in 4. 2. 2027; API primer 2026-12-01; opozorilo v uvodu in 2.5. POTRJENO.
+- #803: opozorilo »koda gre v tabelo, ne v stran z istim imenom« v 4.2.3 in pri vseh dopolnitvah, kjer imata tabela in stran isto ime. POTRJENO.
+- #809 (+#811, #1192 in Jakobovi primeri): pravilo za VSE dopolnitve – nov element v celoti rumen; spremenjena obstoječa vrstica = stara rdeče prečrtana + nova rumena; obstoječe sivo; siva glava = dejanski element, ki vsebuje spremembo. Sistematičen pregled vseh dopolnitev + seznam problemov. POTRJENO.
+- Jakob: obarvanje si zapomni, izvedba po komentarjih.
+- #811, #1192: v sistematičnem popravku obarvanja. #933: z #2.
+- #934–#937: nov korak na začetku 4.5.3 – vklop »New sales pricing experience« (Feature Management, Enabled for All Users, Feature Data Update brez Use default prices, preveri Sales Price Lists); opozorilo »če najdete samo Sales Prices …«; dve tabeli (en cenik = ena tabela); na koncu 4.5.3 preverjanje Active + Sales Unit of Measure DAY; v 4.6.4 okvir »Če javi, da cene ne najde« (funkcija, Draft, datum, enota). Jakobu se je zgodilo, da cene za CITY ni našlo. POTRJENO.
+- #977: v navodilih za klik v BC »gumb »…«« (s potjo, če je v meniju); »akcija« ostane v razlagah kode (action). POTRJENO.
+- #982: »(Service)« pri predlogi (6.1.1, 4.5.2). #983: v 6.1.2 »samo pogledate, ničesar ne dopolnjujete«. #984: pri »zapišite si« dodati »(ali naredite posnetek zaslona, npr. s Win+Shift+S)«. POTRJENO.
+- #1073: pri vseh blokih z rdeče prečrtanimi vrsticami napis glave »dopolnitev – vpišite rumene vrstice, rdeče prečrtane izbrišite«. POTRJENO.
+- #1077/#1218/#1220/#1222: v vseh postopkih v BC (F1–7): 1. točka pove, kaj odprete (iskalnik, Alt+Q); točka na drugi strani se začne s stranjo; ko se stran odpre sama, to napišemo. POTRJENO.
+- #1221: 6.5.4 točka 8 – korekcija BIKE-002 2 dni (»Gear repair«) uspe; uskladiti 6.5.5 (4 vrstice), 6.5.6 (peta vrstica), 6.5.8 (tri korekcije). POTRJENO.

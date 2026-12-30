@@ -39,13 +39,11 @@ table 50100 "Rental Type"
         field(5; "Requires Deposit"; Boolean)
         {
             Caption = 'Requires Deposit';
-            ToolTip = 'Specifies whether a deposit is required for this rental type.';
+            ToolTip = 'Specifies whether a deposit is required for this rental type. Select it before you enter the Deposit Amount.';
 
             trigger OnValidate()
             begin
-                if "Requires Deposit" then
-                    Validate("Deposit Amount")
-                else
+                if not "Requires Deposit" then
                     "Deposit Amount" := 0;
             end;
         }
@@ -53,7 +51,7 @@ table 50100 "Rental Type"
         field(6; "Deposit Amount"; Decimal)
         {
             Caption = 'Deposit Amount';
-            ToolTip = 'Specifies the deposit amount. Enter the amount before you select Requires Deposit.';
+            ToolTip = 'Specifies the deposit amount. You can enter it only when Requires Deposit is selected.';
             MinValue = 0;
 
             trigger OnValidate()
@@ -94,7 +92,7 @@ table 50100 "Rental Type"
     end;
 
     var
-        DepositAmountErr: Label 'Deposit Amount must be greater than 0 when a deposit is required. Enter the Deposit Amount before you select Requires Deposit.';
+        DepositAmountErr: Label 'Deposit Amount must be greater than 0 when a deposit is required.';
         RentalTypeDeleteNotAllowedErr: Label 'Rental type %1 cannot be deleted because it is currently used by bicycle %2.', Comment = '%1 = Rental Type Code, %2 = Bicycle No.';
         RentalTypeUsedOnPriceListErr: Label 'Rental type %1 cannot be deleted because it is used on price list %2.', Comment = '%1 = Rental Type Code, %2 = Price List Code';
 }
