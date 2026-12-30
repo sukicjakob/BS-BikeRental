@@ -1,6 +1,6 @@
 # AL_VODNIK – stanje dela
 
-Zadnja posodobitev: 29. 12. 2026 (krog 5: drugi krog komentarjev Eme in Jakoba)
+Zadnja posodobitev: 30. 12. 2026 (gradnja kot novinec: FAZE 1 do 5 zgrajene in preverjene)
 
 ## Vir resnice od zdaj naprej
 
@@ -10,9 +10,9 @@ Zadnja posodobitev: 29. 12. 2026 (krog 5: drugi krog komentarjev Eme in Jakoba)
 
 | Faza | Napisana | Korakov | Preverjena s prehodi | Zgrajena in preverjena pri Jakobu |
 |---|---|---|---|---|
-| UVOD | da | – | da | ne |
-| FAZA 1 – Osnovni podatki | da | 25 | da | ne |
-| FAZA 2 – Izposoja | da | 46 | da | ne |
+| UVOD | da | – | da | da (30. 12. 2026) |
+| FAZA 1 – Osnovni podatki | da | 25 | da | da (30. 12. 2026) |
+| FAZA 2 – Izposoja | da | 46 | da | da (30. 12. 2026) |
 | FAZA 3 – Analitika | da | 21 | da | ne |
 | FAZA 4 – Cenik | da | 31 | da | ne |
 | FAZA 5 – Razširitve | da | 13 | da | ne |
@@ -246,8 +246,16 @@ Krog 5 je zadnji krog urejanja; `AL_VODNIK.docx` velja za končno verzijo. Nasle
 - BC: `http://BCNovinec/BC/`. Ko klika Jakob, Claude pri vsakem koraku navede, katere točke izvesti, in čaka na rezultat.
 - Mapa za gradnjo: **nova, prazna mapa** (predlog `C:\Users\jakob.sukic\Projects\BS_BikeRental-Novinec`). Mape `Projects\BS_BikeRental-Vodnik` se ne dotikamo.
 - Container: `BCNovinec` (BC 28, lokalni Docker Desktop, brez BSBikeRental), ustvarjen 30. 12. 2026.
-- DOCX ureja naenkrat samo eden: Jakob vstavlja slike, Claude popravke besedila zbira in jih vnese, ko Jakob DOCX zapre. Popravki so označeni (primerjava z zelenimi spremembami), na koncu PDF, ZIP in STATUS.
+- DOCX ureja naenkrat samo eden: Jakob vstavlja slike, Claude popravke besedila zbira in jih vnese, ko Jakob DOCX zapre. Od 30. 12. 2026 Claude vstavlja tudi slike (posname jih Jakob), popravkov pa ne označuje več, ker gre za zadnjo verzijo. Na koncu PDF, ZIP in STATUS.
+- **Že vstavljene slike** (po krogu 5 vsaj 1.0-a/b/c/e/f, 1.1-a, 1.5-a, 2.5-a, 2.5-b; Jakob jih morda doda še): ob njih se gradnja ne ustavi za nov posnetek. Claude sliko pogleda (izvleče iz DOCX) in preveri, ali se ujema z napisom in s tem, kar v tem koraku dejansko vidimo (imena, vrednosti, gumbi po krogu 5). Novo sliko zahteva samo, če se ne ujema.
 - Kontrolni seznam kroga 5 (`krog5/kontrolni_seznam_krog5.docx`) se s tem preveri sproti; točke BC so v FAZAH 4 in 6.
+
+### Potek gradnje (30. 12. 2026)
+
+- UVOD, FAZA 1 in FAZA 2: koda zgrajena po vodniku, po vsakem koraku se prevede brez napak in opozoril, enaka `koda_po_fazah/faza2`. Preizkusi v BC so uspeli, popravki in slike so vneseni v DOCX. PDF in ZIP še nista posodobljena (na koncu).
+- FAZA 3: preizkusi v BC so uspeli, popravki in slike so vneseni v DOCX; po popravku presledkov v Word postavitvi je posnet nov 3.4-b. FAZA 4: zgrajena in v celoti preizkušena v BC. Najdena je napaka v kodi (prodajna cena se je iskala po delovnem datumu namesto po »Rental Date«, vrstica 41 v napake_vodnika.md), popravljena v projektu Novinec, `src/`, `koda_po_fazah/faza4` do `faza7` in v DOCX (z Jakobovim dovoljenjem). Popravki in slike FAZE 4 so v AL_VODNIK.docx. FAZA 5: zgrajena in v celoti preizkušena v BC, brez napak v kodi; trije manjši popravki in pet slik so v AL_VODNIK.docx. Naslednja je FAZA 6, ki se začne šele, ko Jakob to potrdi. Ročno oblikovanje postavitev poročila (Koraka 3.3.2 in 3.3.3) po Jakobovi odločitvi ni preizkušeno; uporabljeni sta referenčni postavitvi iz Koraka 3.3.4.
+- Napake vodnika in njihovo stanje: `gradnja_novinec/napake_vodnika.md`. Posnetki: `gradnja_novinec/slike/`. Prejšnje različice DOCX: `gradnja_novinec/varnostne_kopije/`.
+- Odprto: meni »Process« je odstranjen iz besedila FAZ 2–5 (gumbi na kartici izposoje so neposredno v vrstici); v FAZAH 6 in 7 ter na seznamu Bicycle List ga je treba še preveriti.
 
 ## Naslednji koraki
 

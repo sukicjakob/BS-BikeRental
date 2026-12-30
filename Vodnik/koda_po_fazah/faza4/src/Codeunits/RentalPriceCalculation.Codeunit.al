@@ -17,13 +17,15 @@ codeunit 50102 "Rental Price Calculation"
         TempSalesHeader.Init();
         TempSalesHeader."Document Type" := TempSalesHeader."Document Type"::Order;
         TempSalesHeader."No." := 'RENTALPRICE';
-        TempSalesHeader."Order Date" := PriceDate;
-        TempSalesHeader."Posting Date" := PriceDate;
-        TempSalesHeader."Document Date" := PriceDate;
         TempSalesHeader.Insert();
 
         TempSalesHeader.SetHideValidationDialog(true);
         TempSalesHeader.Validate("Sell-to Customer No.", CustomerNo);
+
+        // Validate stranke datume nastavi na delovni datum, zato jih določimo šele tukaj
+        TempSalesHeader."Order Date" := PriceDate;
+        TempSalesHeader."Posting Date" := PriceDate;
+        TempSalesHeader."Document Date" := PriceDate;
         TempSalesHeader.Modify();
     end;
 
